@@ -28,9 +28,12 @@
 
     # 3. Redirect plain HTTP to HTTPS (for non-WWW domain)
     RewriteCond %{HTTPS} off [OR]
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
     RewriteCond %{SERVER_PORT} ^80$
     RewriteRule ^(.*)$ https://mykohi.com/$1 [R=301,L]
+
+    # 4. Clean URLs, part 2: serve /about from about.html (address bar stays /about)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^((?:reports/)?[A-Za-z0-9_-]+)$ /$1.html [L]
 </IfModule>
 
 # ==============================================================================
