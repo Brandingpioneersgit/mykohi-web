@@ -113,14 +113,14 @@ footer.notes { border-top: 2px solid var(--brand); }
   <div class="summary">
     <div>
       <div class="score">
-        <div class="num mono">29<small>/100</small></div>
+        <div class="num mono">31<small>/100</small></div>
         <div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div>
       </div>
-      <p class="verdict">The Reviews page is an unfinished template with no reviews, and the site gives patients two different phone numbers. The robots file blocks Google's ad crawler even though Google Ads tracking runs on every page. Main content takes over 10 seconds to appear on mobile.</p>
+      <p class="verdict">The Reviews page is an unfinished template with no reviews, and the site gives patients two different phone numbers. The Records Release form in the menu returns an error. Main content takes over 10 seconds to appear on mobile.</p>
       <div class="tally" aria-label="Findings by severity">
-        <span><b class="chip c">Critical</b> <b class="mono">4</b></span>
+        <span><b class="chip c">Critical</b> <b class="mono">3</b></span>
         <span><b class="chip h">High</b> <b class="mono">21</b></span>
-        <span><b class="chip g">Medium</b> <b class="mono">18</b></span>
+        <span><b class="chip g">Medium</b> <b class="mono">17</b></span>
       </div>
     </div>
     <div class="meters">
@@ -129,7 +129,7 @@ footer.notes { border-top: 2px solid var(--brand); }
       <div class="m"><div>Local SEO<span class="w">[15]</span></div><div class="bar"><i style="width:20%"></i></div><div class="v">20/100</div></div>
       <div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:20%"></i></div><div class="v">20/100</div></div>
       <div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:30%"></i></div><div class="v">30/100</div></div>
-      <div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:40%"></i></div><div class="v">40/100</div></div>
+      <div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:50%"></i></div><div class="v">50/100</div></div>
       <div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:40%"></i></div><div class="v">40/100</div></div>
     </div>
   </div>
@@ -137,7 +137,6 @@ footer.notes { border-top: 2px solid var(--brand); }
   <section class="fix">
     <h2>Fix first</h2>
     <ol>
-      <li><b>Let Google's ad crawler back in.</b> Squarespace's AI-crawler blocking also blocks AdsBot-Google, which can get ads disapproved.</li>
       <li><b>Use one phone number everywhere:</b> header, footer, schema, Contact page and Google Business Profile.</li>
       <li><b>Fill the Reviews page with real reviews or remove it,</b> and fix the Records Release form link that returns 404.</li>
       <li><b>Show the 988 crisis line on every page,</b> and give the psychiatrist's full name and MD credentials.</li>
@@ -193,13 +192,11 @@ footer.notes { border-top: 2px solid var(--brand); }
     </section>
 
     <section class="cat">
-      <header><h3>Technical &amp; crawl health</h3><span>40/100</span></header>
-      <div class="row"><b class="chip c">Critical</b><p><code>robots.txt</code> blocks AdsBot-Google and AdsBot-Google-Mobile, while a Google Ads conversion tag runs on every page. Google cannot check ad landing pages, which can lead to disapproved ads.</p></div>
+      <header><h3>Technical &amp; crawl health</h3><span>50/100</span></header>
       <div class="row"><b class="chip h">High</b><p>The Records Release form in the Forms menu returns 404. <em>All 22 pages.</em></p></div>
       <div class="row"><b class="chip h">High</b><p>The sitemap lists two duplicate pages. <code>/home</code> copies the homepage, and <code>/tms-consultation-intake</code> copies <code>/tms-consultation</code>. Neither has any internal links.</p></div>
       <div class="row"><b class="chip h">High</b><p>Two TMS pages compete. <code>/tms-depression</code> has no city in its title, an all-caps H1, and links from only 2 pages, while <code>/tms-therapy</code> covers the same topic.</p></div>
       <div class="row"><b class="chip g">Medium</b><p>Five menu items go through temporary 302 redirects: <code>/about</code>, <code>/info</code>, <code>/forms</code>, <code>/specialties-1</code>, <code>/follow</code>. <em>All 22 pages.</em></p></div>
-      <div class="row"><b class="chip g">Medium</b><p>26 AI and Google crawlers are blocked, including GPTBot, ClaudeBot, Google-Extended and Applebot-Extended. This reduces visibility in AI assistants.</p></div>
       <div class="row"><b class="chip g">Medium</b><p>New patients must download PDF forms. There is no online booking or secure patient portal.</p></div>
       <div class="row"><b class="chip g">Medium</b><p>The LinkedIn link and schema use an admin-view URL (<code>?viewAsMember=true</code>), which blocks logged-out visitors.</p></div>
     </section>

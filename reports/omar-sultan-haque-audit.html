@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Sultan Haque Audit | MyKohi</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
+<style>
+:root {
+  /* MyKohi brand: Syne display, Inter body, Space Grotesk data, brand blues on the site's light ground. */
+  --bg: #f6f8fb; --sheet: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --track: #e0f2fe;
+  --brand: #0ea5e9; --accent: #0369a1; --accent-dark: #0c4a6e; --crit: #be123c; --crit-bg: #ffe4e6; --high: #92400e; --high-bg: #fef3c7; --med: #334155; --med-bg: #f1f5f9;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif; --display: "Syne", "Inter", Arial, sans-serif; --mono: "Space Grotesk", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.meta { font-size: 12px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.score { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.num { font-size: 96px; line-height: .85; font-weight: 800; letter-spacing: -.04em; color: var(--crit); }
+.num small { font-size: 22px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.grade { display: grid; gap: 2px; padding-bottom: 2px; }
+.grade b { font-size: 17px; }
+.grade span { font-size: 12px; color: var(--muted); }
+.verdict { margin: 16px 0 0; font-size: 15px; max-width: 58ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.tally span { display: inline-flex; gap: 6px; align-items: center; }
+.meters { display: grid; gap: 11px; }
+.meters h2 { margin-bottom: 2px; }
+.m { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 13px; }
+.m .w { color: var(--muted); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
+.bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.m .v { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+.fix ol { margin: 10px 0 0; padding: 0 0 0 20px; columns: 2 340px; column-gap: 36px; }
+.fix li { margin: 0 0 8px; break-inside: avoid; }
+.fix b { font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-items: start; }
+section.cat { min-width: 0; }
+.cat header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fg); padding-bottom: 5px; }
+.cat h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.cat header span { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chip { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 0; border-radius: 3px; text-align: center; height: max-content; }
+.c { color: var(--crit); background: var(--crit-bg); }
+.h { color: var(--high); background: var(--high-bg); }
+.g { color: var(--med); background: var(--med-bg); }
+.tally .chip { padding: 2px 7px; }
+.row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row em { font-style: normal; color: var(--muted); }
+.row code { font-family: var(--mono); font-size: 12px; }
+footer.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--fg); padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+footer.notes h2 { color: var(--fg); margin-bottom: 6px; }
+footer.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .summary, .findings, footer.notes { grid-template-columns: minmax(0, 1fr); }
+  .m { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px; gap: 8px; }
+  .num { font-size: 80px; }
+}
+
+/* MyKohi brand layer */
+.sheet { border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+h1, .cat h3, .num, .grade b { font-family: var(--display); }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+header.top { align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--brand); gap: 16px 24px; padding-bottom: 16px; justify-content: flex-start; }
+.brand-logo { height: 76px; width: auto; flex: none; display: block; }
+.titles { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 9999px; text-decoration: none; transition: background .15s; }
+.dl:hover { background: var(--accent-dark); }
+.dl:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+.dl svg { width: 16px; height: 16px; }
+.bar { background: var(--track); }
+.bar i { background: var(--brand); }
+.m .v, .cat header span { color: var(--accent); }
+.cat header { border-bottom: 2px solid var(--brand); }
+.fix { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; }
+.fix h2 { color: var(--accent); }
+footer.notes { border-top: 2px solid var(--brand); }
+.brand-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.brand-foot b { font-family: var(--display); color: var(--accent); font-weight: 700; }
+.brand-foot a { color: var(--accent); text-decoration: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .dl { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <a href="https://mykohi.com/" aria-label="MyKohi home"><img class="brand-logo" src="/img/brain-bulb-logo.png" alt="MyKohi" width="206" height="206"></a>
+    <div class="titles"><h1>Website &amp; On-Page SEO Audit: omarsultanhaque.com</h1>
+      <div class="meta mono">Omar Sultan Haque, M.D., Ph.D., personal website · Audited 14 Dec 2026 · 41 pages crawled</div></div>
+    <a class="dl" href="omar-sultan-haque-audit.pdf" download="Omar-Sultan-Haque-SEO-Audit-MyKohi.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
+  </header>
+  <div class="summary"><div>
+      <div class="score"><div class="num mono">34<small>/100</small></div><div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div></div>
+      <p class="verdict">Dr. Haque's credentials are exceptional, but the site barely shows them. The homepage is a name and a photo, his press coverage is credited to the web designer, and unfinished pages are open to Google. On mobile, the homepage takes 10.8 seconds to show its main content.</p>
+      <div class="tally" aria-label="Findings by severity"><span><b class="chip c">Critical</b> <b class="mono">2</b></span><span><b class="chip h">High</b> <b class="mono">9</b></span><span><b class="chip g">Medium</b> <b class="mono">13</b></span></div>
+    </div>
+    <div class="meters"><h2>Score by area <span style="text-transform:none;letter-spacing:0;font-weight:400">(weight in brackets)</span></h2>
+<div class="m"><div>Content &amp; medical trust<span class="w">[25]</span></div><div class="bar"><i style="width:25%"></i></div><div class="v">25/100</div></div>
+<div class="m"><div>Personal brand &amp; practice visibility<span class="w">[15]</span></div><div class="bar"><i style="width:25%"></i></div><div class="v">25/100</div></div>
+<div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:25%"></i></div><div class="v">25/100</div></div>
+<div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:35%"></i></div><div class="v">35/100</div></div>
+<div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:60%"></i></div><div class="v">60/100</div></div>
+</div></div>
+  <section class="fix"><h2>Fix first</h2><ol><li><b>Put Dr. Haque's name on the media posts</b> and remove the designer's byline and agency link.</li><li><b>Rebuild the homepage</b> with who he is, what he's known for, where he works and clear routes for patients, press and speaking requests.</li><li><b>Delete or finish the empty pages:</b> <code>/tms</code>, <code>/teaching-1</code> and <code>/collaborators-2</code>.</li><li><b>Create one real Research page</b> listing his publications with links.</li><li><b>Rename the template titles and write meta descriptions</b> for every main page, then add Person schema.</li><li><b>Compress the main images</b> and remove unused Squarespace blocks and scripts to speed up mobile.</li></ol></section>
+  <div class="findings">
+<section class="cat"><header><h3>Content &amp; medical trust</h3><span>25/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The press and media posts are credited to the web designer, not Dr. Haque. They say "Written by Tong Chen", link to the designer's agency, and name Tong Chen as the author in Google's structured data. <em>29 of 30 media posts.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The homepage has almost nothing on it: a name, a photo, "Physician &amp; Philosopher" and two buttons. It never says psychiatrist, Harvard, Boston or what he can be contacted for. <em>55 words, including the menus.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Media posts are little more than a title and a link. They don't say what each piece covers or what Dr. Haque contributed. <em>67–182 words each, including the menus.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>His research has no working page. About lists papers in NEJM, JAMA, Lancet Psychiatry and others, but there is no publication list, and the two Research pages are empty.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Visible typos: "Harvrd Divinity School" in a page title, heading and URL, and "insights insights" on the YouTube page.</p></div>
+</section>
+<section class="cat"><header><h3>Personal brand &amp; practice visibility</h3><span>25/100</span></header>
+<div class="row"><b class="chip h">High</b><p>About says he founded and directed "multiple clinics" but names and links none. If he is happy to be connected with Dignity Brain Health, a link each way would help both sites. <em>0 mentions on 41 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Visitors can't tell whether he sees patients. Contact is a form with no guidance for patients, press or speaking requests, no expected reply time, and no notice that it isn't for emergencies.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Google has little to connect his profiles. The site links to his YouTube channel, but not to LinkedIn, Google Scholar, ORCID or a Harvard profile.</p></div>
+</section>
+<section class="cat"><header><h3>On-page SEO &amp; schema</h3><span>25/100</span></header>
+<div class="row"><b class="chip h">High</b><p>Every main page is missing its meta description, including Home, About, Contact, Talks, Media and YouTube. <em>11 of 41 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Leftover template names show in Google and browser tabs: Media is titled "Blog 3", YouTube "General 1", and others "Research2" and "tms". No main page title or heading says psychiatrist.</p></div>
+<div class="row"><b class="chip h">High</b><p>There is no Person or Physician structured data, so Google isn't told who he is, his credentials or his affiliations. The main pages carry only basic WebSite data.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Titles are too long and will be cut off in results. <em>20 are over 60 characters, the longest 168.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>About, YouTube and TMS have no H1, while the Media page has 20 of them.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Images have no alt text, including his homepage portrait. <em>56 of 99 images.</em></p></div>
+</section>
+<section class="cat"><header><h3>Speed (mobile lab test)</h3><span>35/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The main content takes far too long to appear. Google's target is 2.5 s. <em>LCP is 10.8 s on the homepage, 5.7 s on About and 12.6 s on TMS.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Files that block rendering, unused code and oversized images slow every page. <em>1.4–1.7 s of blocking files, about 370 KB of unused JavaScript and up to 326 KB of image savings.</em></p></div>
+</section>
+<section class="cat"><header><h3>Technical &amp; crawl health</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>Unfinished pages are public and listed in the sitemap. <code>/tms</code> is a single photo with no words, <code>/teaching-1</code> shows only "Research - -", and <code>/collaborators-2</code> still has Squarespace's "This block has no content yet" text in its code. None is linked from the menu.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The sitemap lists <code>/home</code>, a duplicate of the homepage that points Google back to the main address.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Page addresses don't match their content. Films is at <code>/collaborators-1</code> and Research at <code>/teaching-1</code>. Three media addresses contain pasted code, such as <code>thenbspa-hrefhttpwwwncbi…</code>.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>A PDF of Science magazine coverage linked from the "Dehumanization in Medicine" post returns 404.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Every page carries a shopping cart link in its code, although the site sells nothing. <em>41 of 41 pages.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>No Google Analytics or Tag Manager was found, so visits and contact requests can't be tied to a source beyond Squarespace's own statistics.</p></div>
+</section>
+<section class="cat"><header><h3>Privacy, security &amp; accessibility</h3><span>60/100</span></header>
+<div class="row"><b class="chip g">Medium</b><p>The contact form collects names, emails and messages, but the site has no privacy policy.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Duplicate element IDs can confuse screen readers. <em>All 3 pages tested.</em></p></div>
+</section>
+</div>
+  <footer class="notes">
+    <div><h2>How it was scored</h2><p>Each area was graded strictly on the evidence, then weighted. Because this is a personal website and not a clinic, "Personal brand &amp; practice visibility" replaces the Local SEO area in our clinic audits. Findings come from a full crawl of all 40 sitemap URLs plus the homepage on 14 Dec 2026, and checks on 67 outbound links.</p></div>
+    <div><h2>Lab results and basics that passed</h2><p>Lighthouse mobile scores (Performance, Accessibility, Best Practices, SEO): Home 62, 94, 100, 93. About 68, 94, 100, 93. TMS 63, 94, 100, 93. Every page loads, all address versions redirect to one secure site in one step, search and AI crawlers are allowed, and the contact form displays correctly. No ad pixels or session recording were found. Speed was tested in one simulated run per page.</p></div>
+    <div><h2>Not assessed</h2><p>Keyword rankings, traffic, backlinks, Google's knowledge panel and real-user Core Web Vitals were not assessed. They need account or tool access and are not part of the score. The contact form was not submitted, and the credentials listed on the site were not independently checked.</p></div>
+  </footer>
+  <div class="brand-foot"><span>Prepared by <b>MyKohi</b>, the growth engine for mental health practices</span><span><a href="https://mykohi.com/">mykohi.com</a> · Info@mykohi.com</span></div>
+</main>
+</body>
+</html>
