@@ -10,46 +10,7 @@
     <link rel="icon" type="image/png"
         href="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
 
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Syne', 'sans-serif'],
-                        mono: ['Space Grotesk', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e',
-                        },
-                        accent: {
-                            purple: '#8b5cf6',
-                            teal: '#14b8a6',
-                            rose: '#f43f5e'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         .field {
             width: 100%;
@@ -191,6 +152,8 @@
             }
         }
     </style>
+    <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
+    <link rel="stylesheet" href="/assets/css/site.css?v=1">
 </head>
 
 <body class="bg-[#f8fafc] text-slate-900 antialiased overflow-x-hidden">
@@ -208,11 +171,11 @@
 
     <header class="relative z-10">
         <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2">
+            <a href="/" class="flex items-center gap-2">
                 <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
                     alt="MyKohi logo" class="h-14">
             </a>
-            <a href="contact.html" class="text-sm font-medium text-slate-600 hover:text-brand-700">Questions? Contact
+            <a href="/contact" class="text-sm font-medium text-slate-600 hover:text-brand-700">Questions? Contact
                 us</a>
         </div>
     </header>

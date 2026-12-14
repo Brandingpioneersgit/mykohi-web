@@ -7,46 +7,7 @@
     <title>Light Up Your Practice | MyKohi</title>
     <meta name="description" content="Transform your mental health practice with MyKohi's elite marketing solutions.">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
 
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Syne', 'sans-serif'],
-                        mono: ['Space Grotesk', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e',
-                        },
-                        accent: {
-                            purple: '#8b5cf6',
-                            teal: '#14b8a6',
-                            rose: '#e11d48'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         /* Main container */
@@ -387,13 +348,15 @@
             100% { opacity: 1; transform: translateY(0); }
         }
     </style>
+    <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
+    <link rel="stylesheet" href="/assets/css/site.css?v=1">
 </head>
 
 <body>
     <div class="hero-container">
         <!-- Header with logo -->
         <header class="hero-header">
-            <a href="index.html" class="logo">
+            <a href="/" class="logo">
                 <img width="206" height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
                     alt="MyKohi Logo" style="height: 60px;">
             </a>
@@ -409,10 +372,10 @@
                 <!-- The hand/bulb images - swap on hover -->
                 <div class="bulb-images">
                     <!-- Off state (default) -->
-                    <img width="1024" height="1024" src="hand-bulb.png" alt="Hand forming light bulb shape - off"
+                    <img width="1024" height="1024" src="hand-bulb.webp" alt="Hand forming light bulb shape - off"
                         class="bulb-image bulb-image-off">
                     <!-- On state (hover) -->
-                    <img width="1024" height="1024" src="hand-bulb-lit.png" alt="Hand forming light bulb shape - lit"
+                    <img width="1024" height="1024" src="hand-bulb-lit.webp" alt="Hand forming light bulb shape - lit"
                         class="bulb-image bulb-image-on">
                 </div>
 
@@ -455,7 +418,7 @@
 
         <!-- Footer with links -->
         <footer class="hero-footer">
-            <a href="index.html" class="footer-btn">
+            <a href="/" class="footer-btn">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
                     viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="10" />
@@ -466,7 +429,7 @@
                 www.mykohi.com
             </a>
 
-            <a href="index.html#contact" class="footer-btn">
+            <a href="/#contact" class="footer-btn">
                 <div class="social-icons">
                     <!-- TikTok -->
                     <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">

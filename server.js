@@ -26,6 +26,11 @@ const server = http.createServer((req, res) => {
         reqUrl = '/index.html';
     }
 
+    // Clean URLs: serve /about from about.html, as .htaccess does on the live site
+    if (/^\/(?:reports\/)?[A-Za-z0-9_-]+$/.test(reqUrl) && fs.existsSync(path.join(PUBLIC_DIR, reqUrl + '.html'))) {
+        reqUrl += '.html';
+    }
+
     const safePath = path.normalize(path.join(PUBLIC_DIR, reqUrl));
     if (!safePath.startsWith(PUBLIC_DIR)) {
         res.statusCode = 403;

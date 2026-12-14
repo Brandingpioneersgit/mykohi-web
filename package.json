@@ -1,5 +1,11 @@
 {
   "dependencies": {
     "sharp": "^0.35.5"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/site.src.css -o assets/css/site.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }

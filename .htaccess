@@ -16,11 +16,19 @@
     RewriteRule .* - [L]
 
     # 2. Redirect /index.html directly to root / (prevents duplicate homepage indexing)
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/ [NC]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html[?\ ] [NC]
     RewriteRule ^index\.html$ https://mykohi.com/ [R=301,L]
 
     # Redirect legacy Tampa-slugged SEO URL to clean canonical SEO URL
-    RewriteRule ^search-engine-optimization-service-tampa\.html$ https://mykohi.com/search-engine-optimization.html [R=301,L]
+    RewriteRule ^search-engine-optimization-service-tampa\.html$ https://mykohi.com/search-engine-optimization [R=301,L]
+
+    # Clean URLs, part 1: send old .html addresses to the version without .html.
+    # THE_REQUEST is what the visitor asked for, so the internal rewrite below cannot loop.
+    RewriteRule ^index$ https://mykohi.com/ [R=301,L]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /[^?\ ]*/index\.html[?\ ] [NC]
+    RewriteRule ^(.+)/index\.html$ https://mykohi.com/$1/ [R=301,L]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /[^?\ ]+\.html[?\ ] [NC]
+    RewriteRule ^(.+)\.html$ https://mykohi.com/$1 [R=301,L]
 
     # 2. Redirect WWW to non-WWW (handles both http://www. and https://www.)
     RewriteCond %{HTTP_HOST} ^www\.mykohi\.com$ [NC]
@@ -28,9 +36,12 @@
 
     # 3. Redirect plain HTTP to HTTPS (for non-WWW domain)
     RewriteCond %{HTTPS} off [OR]
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
     RewriteCond %{SERVER_PORT} ^80$
     RewriteRule ^(.*)$ https://mykohi.com/$1 [R=301,L]
+
+    # 4. Clean URLs, part 2: serve /about from about.html (address bar stays /about)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^((?:reports/)?[A-Za-z0-9_-]+)$ /$1.html [L]
 </IfModule>
 
 # ==============================================================================

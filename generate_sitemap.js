@@ -16,7 +16,7 @@ function generateSitemap() {
 
     htmlFiles.forEach(file => {
         // Root url vs subpages
-        const urlPath = file === 'index.html' ? '' : `/${file}`;
+        const urlPath = file === 'index.html' ? '' : `/${file.replace(/\.html$/, '')}`;
         const loc = `${DOMAIN}${urlPath}`;
         
         let priority = '0.6';

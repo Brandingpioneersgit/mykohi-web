@@ -1,10 +1,10 @@
 User-agent: *
 Allow: /
 Allow: /sitemap.xml
-Disallow: /hero-demo.html
-Disallow: /thank-you.html
-Disallow: /admin-dashboard.html
-Disallow: /access-onboarding.html
+Disallow: /hero-demo
+Disallow: /thank-you
+Disallow: /admin-dashboard
+Disallow: /access-onboarding
 Disallow: /reports/*.pdf
 Disallow: /reports/*.csv
 

@@ -7,59 +7,11 @@
     <title>Blog | MyKohi - Insights for Mental Health Practices</title>
     <meta name="description"
         content="Expert insights, industry trends, and best practices for TMS and Ketamine clinics. Stay informed with MyKohi's blog.">
-    <link rel="canonical" href="https://mykohi.com/blog.html">
+    <link rel="canonical" href="https://mykohi.com/blog">
     <link rel="icon" type="image/png"
         href="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
 
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Syne', 'sans-serif'],
-                        mono: ['Space Grotesk', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e',
-                        },
-                        accent: {
-                            purple: '#8b5cf6',
-                            teal: '#14b8a6',
-                            rose: '#f43f5e'
-                        }
-                    },
-                    animation: {
-                        'reveal': 'reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                    },
-                    keyframes: {
-                        reveal: {
-                            '0%': { opacity: 0, transform: 'translateY(40px)' },
-                            '100%': { opacity: 1, transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         .section-reveal {
             opacity: 0;
@@ -121,7 +73,7 @@
             "addressCountry": "US"
           },
           "telephone": "+1-833-469-5644",
-          "email": "Info@mykohi.com",
+          "email": "info@mykohi.com",
           "sameAs": [
             "https://www.facebook.com/profile.php?id=61591206934068",
             "https://www.linkedin.com/company/mykohi",
@@ -142,8 +94,8 @@
             "CollectionPage",
             "Blog"
           ],
-          "@id": "https://mykohi.com/blog.html#webpage",
-          "url": "https://mykohi.com/blog.html",
+          "@id": "https://mykohi.com/blog#webpage",
+          "url": "https://mykohi.com/blog",
           "name": "Blog | MyKohi - Insights for Mental Health Practices",
           "description": "Expert insights, industry trends, and best practices for TMS and Ketamine clinics. Stay informed with MyKohi's blog.",
           "isPartOf": {
@@ -155,13 +107,13 @@
             "@id": "https://mykohi.com/#organization"
           },
           "breadcrumb": {
-            "@id": "https://mykohi.com/blog.html#breadcrumb"
+            "@id": "https://mykohi.com/blog#breadcrumb"
           },
           "inLanguage": "en-US"
         },
         {
           "@type": "BreadcrumbList",
-          "@id": "https://mykohi.com/blog.html#breadcrumb",
+          "@id": "https://mykohi.com/blog#breadcrumb",
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -173,13 +125,15 @@
               "@type": "ListItem",
               "position": 2,
               "name": "Blog",
-              "item": "https://mykohi.com/blog.html"
+              "item": "https://mykohi.com/blog"
             }
           ]
         }
       ]
     }
     </script>
+    <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
+    <link rel="stylesheet" href="/assets/css/site.css?v=1">
 </head>
 
 <body class="bg-[#f8fafc] text-slate-800 antialiased overflow-x-hidden">
@@ -201,16 +155,16 @@
     <nav class="fixed w-full z-50 transition-all duration-300 top-0">
         <div class="absolute inset-0 bg-white/70 backdrop-blur-xl border-b border-white/40"></div>
         <div class="max-w-[1500px] mx-auto px-6 h-20 flex items-center justify-between relative z-10">
-            <a href="index.html" class="flex items-center gap-2 group">
+            <a href="/" class="flex items-center gap-2 group">
                 <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
                     alt="logo" class="h-16">
             </a>
 
             <div
                 class="hidden lg:flex items-center gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200/60 backdrop-blur-sm">
-                <a href="index.html"
+                <a href="/"
                     class="px-6 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white hover:shadow-sm transition-all">Home</a>
-                <a href="about.html"
+                <a href="/about"
                     class="px-6 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white hover:shadow-sm transition-all">About</a>
                 <div class="relative group">
                     <button
@@ -225,40 +179,44 @@
                     <div
                         class="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50 p-2">
                         <div class="flex flex-col space-y-0.5">
-                            <a href="search-engine-optimization.html"
+                            <a href="/search-engine-optimization"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Search Engine Optimization (SEO)
                             </a>
-                            <a href="ai-visibility.html"
+                            <a href="/ai-visibility"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 AEO, GEO &amp; AI Visibility
                             </a>
-                            <a href="paid-advertising.html"
+                            <a href="/paid-advertising"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Paid Advertising
                             </a>
-                            <a href="website-design-management.html"
+                            <a href="/website-design-management"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Website Design &amp; Management
                             </a>
-                            <a href="content-marketing.html"
+                            <a href="/content-marketing"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Content Marketing
                             </a>
-                            <a href="social-media-marketing.html"
+                            <a href="/social-media-marketing"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Social Media Marketing
                             </a>
-                            <a href="branding-creatives.html"
+                            <a href="/branding-creatives"
                                 class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                                 Branding &amp; Creatives
                             </a>
+                            <a href="/tms-clinic-marketing"
+                                class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">TMS Clinic Marketing</a>
+                            <a href="/seo-for-tms-clinics"
+                                class="px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">SEO for TMS Clinics</a>
                         </div>
                     </div>
                 </div>
-                <a href="marketing.html"
+                <a href="/marketing"
                     class="px-6 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white hover:shadow-sm transition-all">Marketing</a>
-                <a href="practice-development.html"
+                <a href="/practice-development"
                     class="px-6 py-2.5 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white hover:shadow-sm transition-all">Practice Development</a>
                 <div class="relative group">
                     <button
@@ -272,7 +230,7 @@
                     </button>
                     <div
                         class="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                        <a href="practice-assessment.html"
+                        <a href="/practice-assessment"
                             class="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Take
                             the Assessment</a>
                     </div>
@@ -289,10 +247,10 @@
                     </button>
                     <div
                         class="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                        <a href="mergers-acquisitions.html"
+                        <a href="/mergers-acquisitions"
                             class="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Mergers
                             & Acquisitions Advisory</a>
-                        <a href="clinical-advisory.html"
+                        <a href="/clinical-advisory"
                             class="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Clinical
                             Advisory</a>
                     </div>
@@ -311,10 +269,10 @@
                     </button>
                     <div
                         class="absolute top-full right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                        <a href="media.html"
+                        <a href="/media"
                             class="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Media
                             & Insights</a>
-                        <a href="blog.html"
+                        <a href="/blog"
                             class="block px-4 py-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Blog
                              </a>
 
@@ -329,7 +287,7 @@
                         With Us</span>
                     <span class="font-mono font-bold text-sm text-slate-900">1-833-4MY-KOHI</span>
                 </a>
-                <a href="contact.html"
+                <a href="/contact"
                     class="group relative px-6 md:px-8 py-3 bg-slate-900 text-white rounded-full font-bold overflow-hidden shadow-2xl shadow-brand-900/20 hover:scale-[1.02] transition-transform duration-300 text-center">
                     <div
                         class="absolute inset-0 bg-gradient-to-r from-brand-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -364,49 +322,53 @@
         <div id="mobile-menu-panel"
             class="absolute top-20 left-4 right-4 bg-white rounded-2xl border border-slate-200/60 shadow-xl shadow-slate-900/10 overflow-hidden transform -translate-y-4 transition-transform duration-200 pointer-events-none opacity-0">
             <div class="flex flex-col p-2">
-                <a href="index.html"
+                <a href="/"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Home</a>
-                <a href="about.html"
+                <a href="/about"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">About</a>
                 <div class="border-y border-slate-100/80 py-1 my-1">
                     <div class="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">Services</div>
                     <div class="pl-2 flex flex-col space-y-0.5">
-                        <a href="search-engine-optimization.html"
+                        <a href="/search-engine-optimization"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Search Engine Optimization (SEO)</a>
-                        <a href="ai-visibility.html"
+                        <a href="/ai-visibility"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">AEO, GEO &amp; AI Visibility</a>
-                        <a href="paid-advertising.html"
+                        <a href="/paid-advertising"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Paid Advertising</a>
-                        <a href="website-design-management.html"
+                        <a href="/website-design-management"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Website Design &amp; Management</a>
-                        <a href="content-marketing.html"
+                        <a href="/content-marketing"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Content Marketing</a>
-                        <a href="social-media-marketing.html"
+                        <a href="/social-media-marketing"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Social Media Marketing</a>
-                        <a href="branding-creatives.html"
+                        <a href="/branding-creatives"
                             class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">Branding &amp; Creatives</a>
+                        <a href="/tms-clinic-marketing"
+                            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">TMS Clinic Marketing</a>
+                        <a href="/seo-for-tms-clinics"
+                            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">SEO for TMS Clinics</a>
                     </div>
                 </div>
-                <a href="marketing.html"
+                <a href="/marketing"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Marketing</a>
-                <a href="practice-development.html"
+                <a href="/practice-development"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Practice Development</a>
-                <a href="practice-assessment.html"
+                <a href="/practice-assessment"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Practice Assessment</a>
-                <a href="clinical-advisory.html"
+                <a href="/clinical-advisory"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Clinical
                     Advisory</a>
 
-                <a href="media.html"
+                <a href="/media"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Media</a>
-                <a href="blog.html"
+                <a href="/blog"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Blog
                      </a>
-                <a href="mergers-acquisitions.html"
+                <a href="/mergers-acquisitions"
                     class="px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition-colors">Mergers
                     &amp; Acquisitions</a>
 
-                <a href="contact.html"
+                <a href="/contact"
                     class="mt-2 mx-2 mb-2 flex items-center justify-center gap-3 px-6 py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-slate-800 transition-all duration-300 shadow-xl shadow-slate-900/20">
                     <span>Contact us</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -532,7 +494,7 @@
                         <p class="text-slate-500 leading-relaxed mb-6">
                             Let’s talk about something we see often but isn’t talked about enough in the world of Transcranial Magnetic Stimulation: The TMS Dip.
                         </p>
-                        <a href="blog-tms-dip.html"
+                        <a href="/blog-tms-dip"
                             class="inline-flex items-center gap-2 text-brand-600 font-bold hover:gap-3 transition-all">
                             Read Full Article
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -557,7 +519,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="774" src="img/how-seo-helps-mental-health-practices-attract-more-patients.jpg"
+                        <img loading="lazy" width="1376" height="774" src="img/how-seo-helps-mental-health-practices-attract-more-patients.webp"
                             alt="How SEO Helps Mental Health Practices Attract More Patients"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -572,7 +534,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Learn how local search, Google Business Profile, condition pages, and AI search visibility help therapy, psychiatry, and TMS practices turn searches into booked patients.
                         </p>
-                        <a href="blog-how-seo-helps-mental-health-practices-attract-more-patients.html"
+                        <a href="/blog-how-seo-helps-mental-health-practices-attract-more-patients"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -588,7 +550,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="774" src="img/how-to-measure-healthcare-marketing-performance-while-protecting-patient-privacy.jpg"
+                        <img loading="lazy" width="1376" height="774" src="img/how-to-measure-healthcare-marketing-performance-while-protecting-patient-privacy.webp"
                             alt="How to Measure Healthcare Marketing Performance While Protecting Patient Privacy"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -603,7 +565,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Learn how to track marketing ROI without exposing PHI. Covers HIPAA-safe tracking, server-side analytics, BAAs, and the KPIs that show which channels bring in patients.
                         </p>
-                        <a href="blog-how-to-measure-healthcare-marketing-performance-while-protecting-patient-privacy.html"
+                        <a href="/blog-how-to-measure-healthcare-marketing-performance-while-protecting-patient-privacy"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -619,7 +581,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="768" src="img/how-to-choose-the-right-mental-health-marketing-agency-for-your-practice.jpg"
+                        <img loading="lazy" width="1376" height="768" src="img/how-to-choose-the-right-mental-health-marketing-agency-for-your-practice.webp"
                             alt="How to Choose the Right Mental Health Marketing Agency for Your Practice"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -634,7 +596,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Learn how to select the right mental health marketing agency. Discover essential vetting criteria, HIPAA compliance requirements, pricing models, and red flags.
                         </p>
-                        <a href="blog-how-to-choose-the-right-mental-health-marketing-agency-for-your-practice.html"
+                        <a href="/blog-how-to-choose-the-right-mental-health-marketing-agency-for-your-practice"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -650,7 +612,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="768" src="img/why-mental-health-clinic-websites-fail-to-convert.jpg"
+                        <img loading="lazy" width="1376" height="768" src="img/why-mental-health-clinic-websites-fail-to-convert.webp"
                             alt="Why Mental Health Clinic Websites Fail to Convert Visitors Into Patient Inquiries"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -665,7 +627,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Discover why psychiatric and therapy websites struggle to convert traffic into calls. Learn how cognitive friction, hidden pricing, and lack of psychological safety kill inquiries.
                         </p>
-                        <a href="blog-why-mental-health-clinic-websites-fail-to-convert.html"
+                        <a href="/blog-why-mental-health-clinic-websites-fail-to-convert"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -681,7 +643,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="768" src="img/how-to-market-mental-health-practice-without-sounding-salesy.jpg"
+                        <img loading="lazy" width="1376" height="768" src="img/how-to-market-mental-health-practice-without-sounding-salesy.webp"
                             alt="How to Market a Mental Health Practice Without Sounding Salesy"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -696,7 +658,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Discover ethical, educational marketing strategies that attract ideal therapy clients. Learn how psychoeducation, local SEO, and empathetic intake build clinical trust without commercial pressure.
                         </p>
-                        <a href="blog-how-to-market-mental-health-practice-without-sounding-salesy.html"
+                        <a href="/blog-how-to-market-mental-health-practice-without-sounding-salesy"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -712,7 +674,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.1s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1376" height="768" src="img/hidden-operational-problems-slowing-practice-growth.jpg"
+                        <img loading="lazy" width="1376" height="768" src="img/hidden-operational-problems-slowing-practice-growth.webp"
                             alt="The Hidden Operational Problems Slowing Down Your Practice Growth"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -727,7 +689,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Uncover the silent operational bottlenecks sabotaging your practice growth. Learn how intake leaks, billing stalls, capacity gaps, and staff burnout hold your clinic back.
                         </p>
-                        <a href="blog-hidden-operational-problems-slowing-practice-growth.html"
+                        <a href="/blog-hidden-operational-problems-slowing-practice-growth"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -743,7 +705,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.1s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1254" height="836" src="img/mental_health_patients.png"
+                        <img loading="lazy" width="1254" height="836" src="img/mental_health_patients.png"
                             alt="How to Get More Patients for Your Mental Health Practice (10 Proven Strategies)"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -758,7 +720,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Discover 10 proven strategies to get more patients for your mental health practice. Learn how to optimize your website, utilize SEO, and build referral networks.
                         </p>
-                        <a href="blog-get-more-patients.html"
+                        <a href="/blog-get-more-patients"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -774,7 +736,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.1s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1024" height="1024" src="img/tms_clinic_seo.png"
+                        <img loading="lazy" width="1024" height="1024" src="img/tms_clinic_seo.webp"
                             alt="TMS Clinic SEO: Why Organic Search is Your Most Valuable Patient Channel"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -789,7 +751,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Learn why SEO and organic search are the most valuable patient acquisition channels for your TMS clinic. Maximize your reach and build topical authority.
                         </p>
-                        <a href="blog-tms-clinic-seo.html"
+                        <a href="/blog-tms-clinic-seo"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -806,7 +768,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1024" height="1024" src="img/tms_marketing_2026.png"
+                        <img loading="lazy" width="1024" height="1024" src="img/tms_marketing_2026.webp"
                             alt="Marketing a TMS Clinic in 2026"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -821,7 +783,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Discover the ultimate strategies for marketing your TMS clinic in 2026. Learn omnichannel approaches, video marketing, and SEO tactics.
                         </p>
-                        <a href="blog-tms-marketing-2026.html"
+                        <a href="/blog-tms-marketing-2026"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -837,7 +799,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.1s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1024" height="1024" src="img/local_seo_mental_health.png"
+                        <img loading="lazy" width="1024" height="1024" src="img/local_seo_mental_health.webp"
                             alt="Local SEO for Mental Health Clinics"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -852,7 +814,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Learn how to dominate local search results and rank #1 in your city for your mental health clinic. Expert local SEO strategies.
                         </p>
-                        <a href="blog-local-seo-mental-health.html"
+                        <a href="/blog-local-seo-mental-health"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -868,7 +830,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.0s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1201" height="873" src="img/is-tms-therapy-legitimate.webp"
+                        <img loading="lazy" width="1201" height="873" src="img/is-tms-therapy-legitimate.webp"
                             alt="Is TMS Therapy Legitimate?"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -883,7 +845,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Transcranial Magnetic Stimulation (TMS) often gets lumped in with alternative treatments. Here is the science behind why TMS is a legitimate option.
                         </p>
-                        <a href="blog-is-tms-legitimate.html"
+                        <a href="/blog-is-tms-legitimate"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -899,7 +861,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.1s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1280" height="853" src="img/the-future-of-mental-health-treatment.webp"
+                        <img loading="lazy" width="1280" height="853" src="img/the-future-of-mental-health-treatment.webp"
                             alt="The Future of Mental Health Treatment - TMS & Neuromodulation"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -914,7 +876,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Neuromodulation and TMS are leading a psychiatric Renaissance. Learn why these technologies represent the future of mental health treatment.
                         </p>
-                        <a href="blog-future-of-mental-health.html"
+                        <a href="/blog-future-of-mental-health"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -930,7 +892,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.2s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1280" height="941" src="img/top-5-dos-and-donts.webp"
+                        <img loading="lazy" width="1280" height="941" src="img/top-5-dos-and-donts.webp"
                             alt="Top 5 Do's and Don'ts for TMS & Ketamine Clinics"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -945,7 +907,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Avoid operational pitfalls and maximize patient care. Here are the top 5 do's and don'ts for running a successful TMS & Ketamine clinic.
                         </p>
-                        <a href="blog-top-5-dos-donts.html"
+                        <a href="/blog-top-5-dos-donts"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -961,7 +923,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.3s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1254" height="836" src="img/the-power-of-the-first-impression.webp"
+                        <img loading="lazy" width="1254" height="836" src="img/the-power-of-the-first-impression.webp"
                             alt="The Power of the First Impression - Intake Best Practices"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -976,7 +938,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             For mental health clinics, intake is the bridge to trust. Discover actionable best practices to optimize patient intake and front desk processes.
                         </p>
-                        <a href="blog-power-of-first-impression.html"
+                        <a href="/blog-power-of-first-impression"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -992,7 +954,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.4s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1254" height="836" src="img/why-january-is-key-to-boosting.webp"
+                        <img loading="lazy" width="1254" height="836" src="img/why-january-is-key-to-boosting.webp"
                             alt="Why January Is Key to Boosting Your TMS and Ketamine Clinic"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -1007,7 +969,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             January represents a unique opportunity for mental health clinics. Learn 6 actionable strategies to start the fiscal year strong.
                         </p>
-                        <a href="blog-why-january-is-key.html"
+                        <a href="/blog-why-january-is-key"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1023,7 +985,7 @@
                     class="group bg-white rounded-2xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-100 transition-all duration-500 section-reveal"
                     style="animation-delay: 0.5s;">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-                        <img width="1254" height="836" src="img/social-media-101-for-marketing.webp"
+                        <img loading="lazy" width="1254" height="836" src="img/social-media-101-for-marketing.webp"
                             alt="Social Media 101 for Marketing TMS and Ketamine Therapy"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ">
                     </div>
@@ -1038,7 +1000,7 @@
                         <p class="text-slate-500 text-sm leading-relaxed mb-4">
                             Social media is a powerful tool for patient outreach. Discover how to align content format and tone to each platform.
                         </p>
-                        <a href="blog-social-media-101.html"
+                        <a href="/blog-social-media-101"
                             class="inline-flex items-center gap-2 text-brand-600 font-medium text-sm hover:gap-3 transition-all">
                             Read More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1074,7 +1036,7 @@
                     </p>
                 </div>
                 <div>
-                    <a href="media.html"
+                    <a href="/media"
                         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-sm font-semibold border border-slate-200/80 shadow-sm hover:shadow transition-all group">
                         <span>Explore Media Gallery</span>
                         <svg class="w-4 h-4 text-brand-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1124,7 +1086,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
                 <!-- Branding & Vision -->
                 <div class="lg:col-span-4">
-                    <a href="index.html" class="inline-block mb-6">
+                    <a href="/" class="inline-block mb-6">
                         <!-- Using the Blue variant because it stays visible but is iconic, or we can use the same logo with brightness-0 invert filter to make it pure white -->
                         <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
                             alt="MyKohi Logo" class="h-16 brightness-0 invert opacity-90">
@@ -1149,7 +1111,7 @@
                                     d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                             </svg>
                         </a>
-                        <a href="mailto:Info@mykohi.com"
+                        <a href="mailto:info@mykohi.com"
                             class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-brand-500 hover:text-white transition-all duration-300 shadow-lg hover:shadow-brand-500/25">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -1166,15 +1128,15 @@
                     <div>
                         <h4 class="text-white font-display font-bold mb-6 tracking-wide text-lg">Company</h4>
                         <ul class="space-y-3">
-                            <li class="group"><a href="index.html"
+                            <li class="group"><a href="/"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Home</span></a></li>
-                            <li class="group"><a href="about.html"
+                            <li class="group"><a href="/about"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">About Us</span></a></li>
-                            <li class="group"><a href="contact.html"
+                            <li class="group"><a href="/contact"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Contact</span></a></li>
@@ -1185,28 +1147,28 @@
                     <div>
                         <h4 class="text-white font-display font-bold mb-6 tracking-wide text-lg">Services</h4>
                         <ul class="space-y-3">
-                            <li class="group"><a href="marketing.html"
+                            <li class="group"><a href="/marketing"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Marketing</span></a></li>
-                            <li class="group"><a href="practice-development.html"
+                            <li class="group"><a href="/practice-development"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Practice Development
                                         Consulting</span></a>
                             </li>
-                            <li class="group"><a href="practice-assessment.html"
+                            <li class="group"><a href="/practice-assessment"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Assessment</span></a>
                             </li>
-                            <li class="group"><a href="mergers-acquisitions.html"
+                            <li class="group"><a href="/mergers-acquisitions"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Mergers &
                                         Acquisitions</span></a>
                             </li>
-                            <li class="group"><a href="clinical-advisory.html"
+                            <li class="group"><a href="/clinical-advisory"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Clinical
@@ -1220,19 +1182,19 @@
                         <h4 class="text-white font-display font-bold mb-6 tracking-wide text-lg">More</h4>
                         <ul class="space-y-3">
 
-                            <li class="group"><a href="media.html"
+                            <li class="group"><a href="/media"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Media</span></a></li>
-                            <li class="group"><a href="blog.html"
+                            <li class="group"><a href="/blog"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Blog</span></a></li>
-                            <li class="group"><a href="strategic-advisory.html"
+                            <li class="group"><a href="/strategic-advisory"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">Strategic Advisory</span></a></li>
-                            <li class="group"><a href="more.html"
+                            <li class="group"><a href="/more"
                                     class="text-slate-400 group-hover:text-brand-400 transition-colors text-sm flex items-center gap-2 relative"><span
                                         class="w-1.5 h-1.5 rounded-full bg-brand-500 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all absolute left-0"></span><span
                                         class="group-hover:translate-x-3 transition-transform">All Services</span></a></li>
@@ -1259,7 +1221,7 @@
                             </li>
                             <li>
                                 <div class="text-slate-500 text-xs mb-1 uppercase tracking-wider font-bold">Email</div>
-                                <a href="mailto:Info@mykohi.com"
+                                <a href="mailto:info@mykohi.com"
                                     class="text-white hover:text-brand-400 text-sm transition-colors flex items-center gap-2">
                                     <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor"
                                         viewBox="0 0 24 24">
@@ -1267,7 +1229,7 @@
                                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
                                         </path>
                                     </svg>
-                                    Info@mykohi.com
+                                    info@mykohi.com
                                 </a>
                             </li>
                         </ul>
