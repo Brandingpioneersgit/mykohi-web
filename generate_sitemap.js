@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DOMAIN = 'https://mykohi.com';
-const EXCLUDE_FILES = ['hero-demo.html', 'thank-you.html'];
+const EXCLUDE_FILES = ['hero-demo.html', 'thank-you.html', '404.html'];
 
 function generateSitemap() {
     console.log('Generating sitemap...');
