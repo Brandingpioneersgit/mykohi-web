@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vital TMS of Wyoming Audit | MyKohi</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
+<style>
+:root {
+  /* MyKohi brand: Syne display, Inter body, Space Grotesk data, brand blues on the site's light ground. */
+  --bg: #f6f8fb; --sheet: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --track: #e0f2fe;
+  --brand: #0ea5e9; --accent: #0369a1; --accent-dark: #0c4a6e; --crit: #be123c; --crit-bg: #ffe4e6; --high: #92400e; --high-bg: #fef3c7; --med: #334155; --med-bg: #f1f5f9;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif; --display: "Syne", "Inter", Arial, sans-serif; --mono: "Space Grotesk", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.meta { font-size: 12px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.score { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.num { font-size: 96px; line-height: .85; font-weight: 800; letter-spacing: -.04em; color: var(--crit); }
+.num small { font-size: 22px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.grade { display: grid; gap: 2px; padding-bottom: 2px; }
+.grade b { font-size: 17px; }
+.grade span { font-size: 12px; color: var(--muted); }
+.verdict { margin: 16px 0 0; font-size: 15px; max-width: 58ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.tally span { display: inline-flex; gap: 6px; align-items: center; }
+.meters { display: grid; gap: 11px; }
+.meters h2 { margin-bottom: 2px; }
+.m { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 13px; }
+.m .w { color: var(--muted); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
+.bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.m .v { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+.fix ol { margin: 10px 0 0; padding: 0 0 0 20px; columns: 2 340px; column-gap: 36px; }
+.fix li { margin: 0 0 8px; break-inside: avoid; }
+.fix b { font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-items: start; }
+section.cat { min-width: 0; }
+.cat header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fg); padding-bottom: 5px; }
+.cat h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.cat header span { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chip { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 0; border-radius: 3px; text-align: center; height: max-content; }
+.c { color: var(--crit); background: var(--crit-bg); }
+.h { color: var(--high); background: var(--high-bg); }
+.g { color: var(--med); background: var(--med-bg); }
+.tally .chip { padding: 2px 7px; }
+.row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row em { font-style: normal; color: var(--muted); }
+.row code { font-family: var(--mono); font-size: 12px; }
+footer.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--fg); padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+footer.notes h2 { color: var(--fg); margin-bottom: 6px; }
+footer.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .summary, .findings, footer.notes { grid-template-columns: minmax(0, 1fr); }
+  .m { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px; gap: 8px; }
+  .num { font-size: 80px; }
+}
+
+/* MyKohi brand layer */
+.sheet { border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+h1, .cat h3, .num, .grade b { font-family: var(--display); }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+header.top { align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--brand); gap: 16px 24px; padding-bottom: 16px; justify-content: flex-start; }
+.brand-logo { height: 76px; width: auto; flex: none; display: block; }
+.titles { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 9999px; text-decoration: none; transition: background .15s; }
+.dl:hover { background: var(--accent-dark); }
+.dl:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+.dl svg { width: 16px; height: 16px; }
+.bar { background: var(--track); }
+.bar i { background: var(--brand); }
+.m .v, .cat header span { color: var(--accent); }
+.cat header { border-bottom: 2px solid var(--brand); }
+.fix { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; }
+.fix h2 { color: var(--accent); }
+footer.notes { border-top: 2px solid var(--brand); }
+.brand-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.brand-foot b { font-family: var(--display); color: var(--accent); font-weight: 700; }
+.brand-foot a { color: var(--accent); text-decoration: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .dl { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <a href="https://mykohi.com/" aria-label="MyKohi home"><img class="brand-logo" src="/img/brain-bulb-logo.png" alt="MyKohi" width="206" height="206"></a>
+    <div class="titles"><h1>Website &amp; On-Page SEO Audit: vitaltmsofwyoming.com</h1>
+      <div class="meta mono">Vital TMS of Wyoming, NeuroStar TMS, Sheridan WY · Audited 15 Dec 2026 · 20 pages crawled</div></div>
+    <a class="dl" href="vital-tms-of-wyoming-audit.pdf" download="Vital-TMS-of-Wyoming-SEO-Audit-MyKohi.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
+  </header>
+  <div class="summary"><div>
+      <div class="score"><div class="num mono">45<small>/100</small></div><div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div></div>
+      <p class="verdict">The clinic's story and team are clear, but the site's technical foundations let it down. The non-www address redirects to an insecure page, every page borrows its fonts and images from another clinic's website and a test server, and most pages share one meta description. On mobile, the main content takes 6–10 seconds to appear.</p>
+      <div class="tally" aria-label="Findings by severity"><span><b class="chip c">Critical</b> <b class="mono">1</b></span><span><b class="chip h">High</b> <b class="mono">9</b></span><span><b class="chip g">Medium</b> <b class="mono">13</b></span></div>
+    </div>
+    <div class="meters"><h2>Score by area <span style="text-transform:none;letter-spacing:0;font-weight:400">(weight in brackets)</span></h2>
+<div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:30%"></i></div><div class="v">30/100</div></div>
+<div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>Local SEO<span class="w">[15]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>Content &amp; medical trust<span class="w">[25]</span></div><div class="bar"><i style="width:50%"></i></div><div class="v">50/100</div></div>
+<div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:50%"></i></div><div class="v">50/100</div></div>
+</div></div>
+  <section class="fix"><h2>Fix first</h2><ol><li><b>Fix the non-www redirect</b> so <code>vitaltmsofwyoming.com</code> goes straight to <code>https://www.vitaltmsofwyoming.com</code>.</li><li><b>Host every font and image on this site</b> and remove the links to the South Tampa clinic and test server.</li><li><b>Speed up mobile pages:</b> trim render-blocking files and compress the large images.</li><li><b>Write a unique meta description and H1 for every page,</b> and add alt text to all images.</li><li><b>Add MedicalClinic schema</b> with address, phone, hours and service area, plus pages for Billings and nearby towns.</li><li><b>Show the 988 crisis line on every page,</b> and start a clinician-reviewed article library.</li></ol></section>
+  <div class="findings">
+<section class="cat"><header><h3>Speed (mobile lab test)</h3><span>30/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The main content takes too long to appear. Google's target is 2.5 s. <em>LCP is 8.5 s on the homepage, 10.1 s on NeuroStar TMS and 6.0 s on Contact.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Files that block rendering delay every page, and pages are slow to become usable. <em>4.4–5.2 s of blocking files; usable at 9.5–15.0 s.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Images are not optimised, and the Contact page's server is slow to respond. <em>236 KB of savings from modern formats on the homepage and 317 KB from correct sizing on NeuroStar TMS; Contact took 2.0 s to respond.</em></p></div>
+</section>
+<section class="cat"><header><h3>Technical &amp; crawl health</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The address without "www" (<code>https://vitaltmsofwyoming.com</code>) redirects to an insecure <code>http://</code> address instead of the secure one. In our tests that address then returned a "your access has been limited" block page from the site's Wordfence security plugin.</p></div>
+<div class="row"><b class="chip h">High</b><p>Every page loads fonts and images from two other websites: another clinic's site (<code>tmsofsouthtampa.com</code>) and a test server (<code>southtampapages.tmstestsite.com</code>). If either changes or goes down, this site loses its fonts and images. The clinic site was already returning errors in our tests. <em>112 references across the site.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>An internal link points to an old address, <code>/tms-therapy/how-does-tms-work/</code>, which doesn't load. The real "How Does TMS Work?" page gets no links at all.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The About Depression page tells Google not to follow its links (<code>nofollow</code>).</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Security settings slow down automated checks. <code>robots.txt</code> asks crawlers to wait 10 seconds between pages, and Wordfence blocked our faster requests. Check that the rules don't also block Bing or other legitimate crawlers.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Some outbound links are dead. <em>3 links: two news articles (404) and advancecarecard.com (522).</em></p></div>
+</section>
+<section class="cat"><header><h3>On-page SEO &amp; schema</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>Most pages share one meta description: "Vital TMS is a leading depression center in Sheridan, WY…". Provider Referral has none. <em>16 of 20 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Images have no alt text, including the logo and NeuroStar artwork. <em>118 of 119 images.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Six pages have no H1, including Contact, TMS for Teens, Depression &amp; TMS and the TMS FAQs. The homepage has three.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The OCD page reuses the NeuroStar page's title ("Learn About NeuroStar Transcranial Magnetic Stimulation (TMS) Therapy") and description, so it never says OCD in search results.</p></div>
+</section>
+<section class="cat"><header><h3>Local SEO</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>There is no LocalBusiness or MedicalClinic schema. Google gets the clinic's name and logo but no address, phone, hours or location.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Big Horn, Ranchester and Billings, MT are listed in the footer as areas served, but have no pages of their own.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>No patient reviews or Google rating appear anywhere on the site.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Hours say only "By Appointment Only", which gives Google and patients nothing to show.</p></div>
+</section>
+<section class="cat"><header><h3>Content &amp; medical trust</h3><span>50/100</span></header>
+<div class="row"><b class="chip h">High</b><p>There is no crisis or emergency information on a site about depression. <em>988, 911 and "emergency" appear on 0 of 20 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>There is no blog or article content. The News page mostly links to NeuroStar press releases, and two of those links are dead.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The homepage calls NeuroStar "a safe, drug-free, and proven way to relieve depression" with no qualifier near the claim. The FDA indications sit in the footer.</p></div>
+</section>
+<section class="cat"><header><h3>Privacy, security &amp; accessibility</h3><span>50/100</span></header>
+<div class="row"><b class="chip h">High</b><p>Accessibility checks fail on all 3 pages tested: links with no name, low-contrast text, a broken skip link and out-of-order headings.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The contact form invites patients to write a message, and Google Analytics runs on every page. Confirm where form entries are stored and that no health details reach analytics.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Third-party cookies are set on the Contact page from the Google Maps embed.</p></div>
+</section>
+</div>
+  <footer class="notes">
+    <div><h2>How it was scored</h2><p>Each area was graded strictly on the evidence, then weighted. Medical trust and content carry the most weight because this is health information. Findings come from a full crawl of all 20 sitemap URLs on 15 Dec 2026, made at the 10-second pace the site's <code>robots.txt</code> asks for, checks on 36 outbound links, and pages viewed in a real browser.</p></div>
+    <div><h2>Lab results and basics that passed</h2><p>Lighthouse mobile scores (Performance, Accessibility, Best Practices, SEO): Home 46, 83, 81, 93. NeuroStar TMS 59, 79, 81, 86. Contact 54, 86, 59, 100. Every sitemap page loads over HTTPS, canonicals point to themselves, the name, address and phone are consistent, insurance is explained (including that Medicare isn't accepted), and the team is named with credentials. Speed was tested in one simulated run per page.</p></div>
+    <div><h2>Not assessed</h2><p>Keyword rankings, traffic, backlinks, Google Business Profile and real-user Core Web Vitals were not assessed. They need account or tool access and are not part of the score. Our checks ran from outside the US; the Wordfence block may treat US visitors differently. FDA and HIPAA points are flags for review, not legal advice.</p></div>
+  </footer>
+  <div class="brand-foot"><span>Prepared by <b>MyKohi</b>, the growth engine for mental health practices</span><span><a href="https://mykohi.com/">mykohi.com</a> · Info@mykohi.com</span></div>
+</main>
+</body>
+</html>
