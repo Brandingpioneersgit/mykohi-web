@@ -4,6 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag Manager. Consent Mode keeps analytics and ad cookies off until the visitor picks "Accept all" in the cookie banner. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var ok = false;
+        try {
+          var c = JSON.parse(localStorage.getItem('mykohi_cookie_consent') || 'null');
+          ok = !!c && c.v === 1 && c.choice === 'all' && Date.now() - new Date(c.at).getTime() < 31536000000;
+        } catch (e) { }
+        var s = ok ? 'granted' : 'denied';
+        gtag('consent', 'default', { ad_storage: s, ad_user_data: s, ad_personalization: s, analytics_storage: s });
+        window.addEventListener('mykohi:consent', function (e) {
+          var g = e.detail && e.detail.choice === 'all' ? 'granted' : 'denied';
+          gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+        });
+      })();
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW2KHCSH"></script>
     <title>SEO for TMS Clinics: Local Search &amp; Content | MyKohi</title>
     <meta name="description" content="SEO for TMS clinics from a mental health marketing team. Local search, treatment and insurance pages, and tracking that respects patient privacy.">
     <link rel="canonical" href="https://mykohi.com/seo-for-tms-clinics">

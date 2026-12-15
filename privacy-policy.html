@@ -4,6 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag Manager. Consent Mode keeps analytics and ad cookies off until the visitor picks "Accept all" in the cookie banner. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var ok = false;
+        try {
+          var c = JSON.parse(localStorage.getItem('mykohi_cookie_consent') || 'null');
+          ok = !!c && c.v === 1 && c.choice === 'all' && Date.now() - new Date(c.at).getTime() < 31536000000;
+        } catch (e) { }
+        var s = ok ? 'granted' : 'denied';
+        gtag('consent', 'default', { ad_storage: s, ad_user_data: s, ad_personalization: s, analytics_storage: s });
+        window.addEventListener('mykohi:consent', function (e) {
+          var g = e.detail && e.detail.choice === 'all' ? 'granted' : 'denied';
+          gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+        });
+      })();
+      gtag('js', new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WW2KHCSH"></script>
     <title>Privacy Policy | MyKohi</title>
     <meta name="description"
         content="How MyKohi, LLC collects, uses, shares and protects personal information on mykohi.com, including forms, cookies and client lead reports.">
@@ -473,7 +493,7 @@
 <p>On your first visit, a banner asks you to choose "Essential only" or "Accept all". We save your choice in your browser's local storage for 12 months, then ask again.</p>
 <ul>
 <li><strong>Essential:</strong> remembering your cookie choice, and Google reCAPTCHA on pages with forms, which helps tell people from bots. Our client tools also save display preferences in your browser.</li>
-<li><strong>Optional:</strong> embedded Google Maps. The map loads only if you accept all cookies or choose to show it.</li>
+<li><strong>Optional:</strong> embedded Google Maps, and Google Analytics, which measures how visitors use our site. Google Analytics sets cookies only if you accept all cookies. The map loads only if you accept all cookies or choose to show it.</li>
 <li><strong>Videos:</strong> our <a href="/media">Media page</a> includes YouTube and Vimeo players. These load with that page, whatever your cookie choice, and those companies may set their own cookies.</li>
 </ul>
 <p>You can <button type="button" data-cookie-settings class="link">change your cookie settings</button> at any time. You can also clear or block cookies in your browser.</p>
@@ -489,7 +509,7 @@
 <h3>Outside services this website uses</h3>
 <ul>
 <li><strong>Formester</strong> receives and processes our form submissions.</li>
-<li><strong>Google</strong> provides Sheets and Apps Script (form records and client reports), Calendar (booking), reCAPTCHA, Fonts and Maps. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+<li><strong>Google</strong> provides Sheets and Apps Script (form records and client reports), Calendar (booking), reCAPTCHA, Maps, Tag Manager and Analytics. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
 <li><strong>YouTube and Vimeo</strong> host our videos. See <a href="https://vimeo.com/privacy" target="_blank" rel="noopener">Vimeo's Privacy Policy</a>. YouTube is covered by Google's.</li>
 <li><strong>Content delivery and hosting providers</strong> deliver our pages, images and code, and receive your IP address to do so.</li>
 </ul>
