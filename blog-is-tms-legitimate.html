@@ -40,8 +40,7 @@
     <meta name="twitter:title" content="Is TMS Therapy Legitimate?">
     <meta name="twitter:description" content="Transcranial Magnetic Stimulation (TMS) often gets lumped in with alternative treatments. Here is the science behind why TMS is a legitimate option.">
     <meta name="twitter:image" content="https://mykohi.com/img/covers/is-tms-legitimate.png">
-    <link rel="icon" type="image/png"
-        href="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95">
+    <link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
 
 
     <style>
@@ -198,7 +197,8 @@
     }
     </script>
     <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=2">
+    <link rel="stylesheet" href="/assets/css/site.css?v=3">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body class="bg-[#f8fafc] text-slate-800 antialiased overflow-x-hidden">
@@ -221,7 +221,7 @@
         <div class="absolute inset-0 bg-white/70 backdrop-blur-xl border-b border-white/40"></div>
         <div class="max-w-[1500px] mx-auto px-6 h-20 flex items-center justify-between relative z-10">
             <a href="/" class="flex items-center gap-2 group">
-                <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                     alt="logo" class="h-16">
             </a>
 
@@ -521,7 +521,17 @@
             <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-slate-200/30 to-blue-200/30 rounded-full blur-[80px]"></div>
         </div>
 
-        <div class="max-w-[900px] mx-auto px-6 relative z-10 text-center">
+        <div class="max-w-[1300px] mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 text-left">
+                    <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs sm:text-sm text-slate-500">
+                <a href="/" class="hover:text-brand-600">Home</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <a href="/blog" class="hover:text-brand-600">Blog</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <span class="text-slate-700 font-medium">Is TMS Therapy Legitimate?</span>
+            </nav>
 
             <!-- Category Badge -->
             <div class="mb-6">
@@ -536,12 +546,69 @@
             </h1>
 
             <!-- Author & Date -->
-            <div class="flex items-center justify-center gap-6 text-sm text-slate-500 font-medium">
+            <div class="flex items-center justify-start gap-6 text-sm text-slate-500 font-medium">
                 <div class="flex items-center gap-2">
                     <span>By Dr. Karan Narwal</span>
                 </div>
                 <div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
                 <span>March 20, 2025</span>
+            </div>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#hero-lead-form" data-cta="blog-is-tms-legitimate_hero_assessment" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-brand-600 transition-all shadow-lg">Request Free Assessment</a>
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-is-tms-legitimate_hero_schedule" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-white text-slate-800 rounded-xl text-sm font-bold border border-slate-200 hover:border-brand-300 transition-all">Book Strategy Call</a>
+                        <a href="tel:18334695644" data-cta="blog-is-tms-legitimate_hero_call" data-cta-location="hero" class="inline-flex items-center justify-center px-4 py-3 bg-brand-50 text-brand-700 rounded-xl text-sm font-bold border border-brand-200 hover:bg-brand-100 transition-all font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                <div id="hero-lead-form" class="bg-white rounded-[1.75rem] border border-slate-200 p-6 md:p-7 shadow-xl shadow-slate-900/10 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Complimentary Audit · Non-PHI
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-display font-bold text-slate-900 mb-1">Free Practice Growth Audit</h2>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Get an actionable review of your clinic’s SEO, Google Maps, paid search, and intake funnel.</p>
+                    <form id="blog-is-tms-legitimate-hero-form" data-form-type="assessment" accept-charset="UTF-8" action="https://app.formester.com/forms/LRWJorU4c/submissions" method="POST" class="space-y-3">
+                        <input type="hidden" name="lead_source" value="Blog Hero (blog-is-tms-legitimate)">
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-is-tms-legitimate-hero-form-name" class="sr-only">Full Name</label>
+                                <input id="blog-is-tms-legitimate-hero-form-name" name="name" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-is-tms-legitimate-hero-form-phone" class="sr-only">Phone Number</label>
+                                <input id="blog-is-tms-legitimate-hero-form-phone" name="phone" type="tel" placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-is-tms-legitimate-hero-form-email" class="sr-only">Work Email</label>
+                                <input id="blog-is-tms-legitimate-hero-form-email" name="email" type="email" required placeholder="Work Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-is-tms-legitimate-hero-form-practice" class="sr-only">Practice or Website</label>
+                                <input id="blog-is-tms-legitimate-hero-form-practice" name="practice_name" type="text" required placeholder="Clinic / Website URL *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="blog-is-tms-legitimate-hero-form-focus" class="sr-only">Primary Focus</label>
+                            <select id="blog-is-tms-legitimate-hero-form-focus" name="services[]" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-700">
+                                <option value="">Select practice or growth goal...</option>
+                                <option value="TMS Clinic Marketing &amp; Growth" selected>TMS Clinic Marketing &amp; Growth</option><option value="Ketamine / Spravato Clinic Growth">Ketamine / Spravato Clinic Growth</option><option value="Psychiatry Practice Growth">Psychiatry Practice Growth</option><option value="Mental Health / Behavioral Health Practice">Mental Health / Behavioral Health Practice</option><option value="Addiction Treatment Practice">Addiction Treatment Practice</option><option value="Healthcare SEO, AEO &amp; GEO">Healthcare SEO, AEO &amp; GEO</option><option value="Google Ads / Paid Search">Google Ads / Paid Search</option><option value="Practice Development &amp; Operations">Practice Development &amp; Operations</option><option value="Strategic Advisory &amp; M&amp;A">Strategic Advisory &amp; M&amp;A</option>
+                            </select>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <div class="g-recaptcha" data-sitekey="6LeE7VItAAAAABTQF8a_CbVZaTwZZy3uD-JhSvrb"></div>
+                            <p data-form-error class="hidden mt-1.5 text-xs font-semibold text-rose-600"></p>
+                        </div>
+                        <button type="submit" data-cta="blog-is-tms-legitimate-hero-form_submit" data-cta-location="hero_form" class="w-full py-3.5 px-5 bg-slate-900 hover:bg-brand-600 text-white rounded-xl font-bold text-sm transition-all shadow-lg cursor-pointer">Get Free Growth Assessment &rarr;</button>
+                        <p class="text-[11px] text-slate-500 leading-snug">Privacy notice: General practice inquiries only. Do not submit patient names, diagnoses, or PHI.</p>
+                    </form>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-is-tms-legitimate-hero-form_book_call" data-cta-location="hero_form" class="text-brand-600 hover:underline">Book 1-on-1 Strategy Call &rarr;</a>
+                        <a href="tel:18334695644" data-cta="blog-is-tms-legitimate-hero-form_call" data-cta-location="hero_form" class="text-slate-700 hover:text-brand-600 font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                </div>
             </div>
         </div>
     </section>
@@ -588,6 +655,15 @@
                 </ul>
             </nav>
 
+                
+                    <div data-sidebar-cta class="mt-6 p-4 rounded-2xl bg-slate-900 text-white shadow-lg">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-brand-400 font-bold mb-1">Free Audit</p>
+                        <p class="text-sm font-display font-bold mb-3 leading-snug">Want Us to Review Your Practice Funnel?</p>
+                        <div class="space-y-2">
+                            <a href="/practice-assessment" data-cta="blog-is-tms-legitimate_sidebar_assessment" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all">Get Free Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-is-tms-legitimate_sidebar_book" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-all">Book Strategy Call</a>
+                        </div>
+                    </div>
                 </aside>
                 
                 <!-- Right Column: Article Content & Author/CTA Card -->
@@ -603,7 +679,7 @@
     <!-- Mobile/Tablet Table of Contents (Inline) -->
     <div class="lg:hidden bg-slate-50 border border-slate-100 rounded-2xl p-6 mb-8 max-w-md">
         <span class="text-[10px] font-mono font-bold text-brand-600 uppercase tracking-widest block mb-2">On This Page</span>
-        <h4 class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</h4>
+        <p class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</p>
         <ul class="space-y-2 border-l-2 border-slate-200 pl-4 list-none m-0">
             <li><a href="#youre-not-alone" class="block text-slate-600 hover:text-brand-600 transition-colors font-semibold text-sm">You're not alone</a></li>
             <li><a href="#so-whats-the-science-behind-the-magic" class="block text-slate-600 hover:text-brand-600 transition-colors font-semibold text-sm">So What’s The Science Behind the “Magic”?</a></li>
@@ -618,13 +694,13 @@
     <p class='text-slate-600 leading-relaxed'>Just imagine if you’ve gone through years of <a href="/clinical-advisory" class="text-brand-600 font-semibold hover:underline">psychotherapy</a>. You’ve been told that you need to eat well, so you only shop at Whole Foods. You’ve been told exercise helps, so you’ve been keeping the gym routine going for over a year. Your last visit with your doctor resulted in a dosage increase with your Lexapro and you’ve been given something to help you sleep. This has been a battle for 6 years.</p>
     <p class='text-slate-600 leading-relaxed'><strong>Medication after medication</strong>, routine after routine. But that lack of interest in things you love is still existent, perhaps worse. Your therapist says they want to help you but right now feel that your symptoms are making it difficult to benefit from using the skills you're taught in therapy. They turn you to a <a href="/practice-assessment" class="text-brand-600 font-semibold hover:underline">TMS clinic</a> nearby. Mention something about <strong>magnets</strong>. This sounds crazy. This sounds completely out of a movie. It’s voodoo. You’ve been Googling "TMS therapy near me" or <strong>is TMS legitimate</strong>? You’ve been reading forums, asking friends and even searching YouTube.</p>
     
-    <h3 id='youre-not-alone' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>You're not alone</h3>
+    <h2 id='youre-not-alone' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>You're not alone</h2>
     <p class='text-slate-600 leading-relaxed'>Transcranial Magnetic Stimulation (TMS) often gets lumped in with other so-called "alternative" treatments, right alongside kale cleanses and essential oils promising to heal your childhood trauma. But here’s the thing, TMS is not the traditional golden goose that big Pharma loves. They know it works, they know it helps and they know it brings revenue.</p>
     <div class="bg-brand-50 border-l-4 border-brand-500 rounded-r-xl p-6 my-6">
         <p class="text-brand-900 font-bold m-0">TMS is real. TMS is happening. TMS is an FDA-approved, scientifically backed, and highly effective treatment for depression and other mental health conditions.</p>
     </div>
     
-    <h3 id='so-whats-the-science-behind-the-magic' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>So What’s The Science Behind the “Magic”?</h3>
+    <h2 id='so-whats-the-science-behind-the-magic' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>So What’s The Science Behind the “Magic”?</h2>
     <p class='text-slate-600 leading-relaxed'>Let’s cut to the chase. TMS is a non-invasive procedure that uses magnetic pulses to stimulate areas of the brain associated with mood regulation, most specifically, the prefrontal cortex. Now if you’re thinking, “Magnetic pulses? Sounds like sci-fi,” well, so did MRIs once upon a time. But just like how an MRI doesn’t teleport you to another dimension, TMS therapy is not pseudoscience; it’s innovative psychiatry at its finest. It’s the use of energy, literally, to create an anti-depressant effect.</p>
     
     <ul class="list-disc pl-6 space-y-3 text-slate-600 marker:text-brand-500 mb-6">
@@ -635,7 +711,17 @@
     
     <p class='text-slate-600 leading-relaxed'>Compare that to standard antidepressant medications, which, according to STAR*D trials, have about a <strong>27.5% success rate</strong> for those who fail their first prescription. If antidepressants were a batting average, they wouldn’t even make the minor leagues.</p>
     
-    <h3 id='medication-management-vs-magnetic-mastery' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Medication Management vs. Magnetic Mastery</h3>
+    <div data-mid-article-cta class="my-8 p-6 rounded-2xl bg-gradient-to-r from-brand-50 to-blue-50 border border-brand-200 not-prose flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-700 mb-1">Complimentary Practice Review</p>
+                            <p class="font-display font-bold text-slate-900 text-lg leading-snug">See Where Qualified Patients Are Slipping Through Your Funnel</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <a href="/practice-assessment" data-cta="blog-is-tms-legitimate_mid_assessment" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-all">Free Growth Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-is-tms-legitimate_mid_book" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:border-brand-300 text-xs font-bold transition-all">Book Call</a>
+                        </div>
+                    </div>
+                    <h2 id='medication-management-vs-magnetic-mastery' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Medication Management vs. Magnetic Mastery</h2>
     <p class='text-slate-600 leading-relaxed'>We’re not here to bash medication. Antidepressants and other psychiatric medications are a crucial part of comprehensive mental health care. But let’s be real, <strong>not everyone responds to meds the same way.</strong></p>
     
     <div class="grid md:grid-cols-2 gap-4 my-6">
@@ -649,7 +735,7 @@
         </div>
     </div>
     
-    <h3 id='what-do-the-experts-say' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>What Do the Experts Say?</h3>
+    <h2 id='what-do-the-experts-say' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>What Do the Experts Say?</h2>
     <p class='text-slate-600 leading-relaxed'>If you’re still skeptical, you’re in good company—so were medical professionals, until mountains of data shut down the doubts. Elite institutions have all endorsed TMS as a legitimate, effective option for treating depression, OCD, and even PTSD.</p>
     <ul class="list-disc pl-6 space-y-3 text-slate-600 marker:text-brand-500 mb-6">
         <li><strong>Harvard Medical School:</strong> Harvard Health Publishing reports that TMS therapy “appears to be effective and safe” for treatment-resistant depression, with notable long-term benefits.</li>
@@ -657,26 +743,48 @@
         <li><strong>Johns Hopkins:</strong> Similarly endorses the use of TMS for patients with severe treatment-resistant symptoms.</li>
     </ul>
     
-    <h3 id='so-is-tms-legit-or-just-hype' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>So, Is TMS Legit? Or Just Hype?</h3>
+    <h2 id='so-is-tms-legit-or-just-hype' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>So, Is TMS Legit? Or Just Hype?</h2>
     <p class='text-slate-600 leading-relaxed'>In short, Yes, TMS is the real deal. It’s not a cure-all, and it’s not for everyone, but for <strong>millions of individuals</strong> struggling with depression, anxiety, and other mental health disorders, it’s a beacon of hope that doesn’t require another pill bottle. It’s innovative psychiatry at its peak, offering a <strong>customized care</strong> approach that goes beyond the “here, try this prescription and call me in six weeks” model.</p>
     <p class='text-slate-600 leading-relaxed'>At <a href="/" class="text-brand-600 font-semibold hover:underline">MyKohi</a>, we specialize in helping clinics and providers grow, expand and resourcefully provide quality mental health treatment like TMS Therapy and Ketamine. The goal is to provide mental health treatment and comprehensive mental health care through guidance and support. Our services include <a href="/marketing" class="text-brand-600 font-semibold hover:underline">marketing and consulting efforts</a> in order to maximize your digital presence and visibility with operational guidance and support.</p>
     <p class='text-slate-600 leading-relaxed font-semibold italic text-brand-700 text-center mt-6'>And yes, TMS is legitimate, and no, it won’t turn you into Magneto. But it just might help you finally feel like yourself again.</p>
 
-                        <h3 id='sources'
-                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h3>
+                        <h2 id='sources'
+                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h2>
                         <ul class='space-y-2 my-6 list-disc pl-5 text-slate-600 text-base'>
                             <li><a href="https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Brain Stimulation Therapies</a>, National Institute of Mental Health</li>
                             <li><a href="https://www.nimh.nih.gov/health/topics/depression" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Depression</a>, National Institute of Mental Health</li>
                             <li><a href="https://www.psychiatry.org/patients-families/depression/what-is-depression" target="_blank" rel="noopener" class="text-brand-600 hover:underline">What Is Depression?</a>, American Psychiatric Association</li>
                         </ul>
 
+
+    <div class="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200 not-prose">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Related MyKohi Services &amp; Next Steps</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/tms-clinic-marketing" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>TMS Clinic Marketing Services</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/seo-for-tms-clinics" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>SEO for TMS Clinics</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/google-business-profile-management" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Google Business Profile Management</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/practice-assessment" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Get Your Free Practice Growth Assessment</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </div>
 </article>
 
 
                     <!-- Inline Large CTA Card (Replaces sidebar card) -->
                     <div class="mt-16 bg-[#0a0f1d] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl shadow-slate-900/20 section-reveal max-w-[800px]">
                         <div class="relative z-10 max-w-2xl mx-auto text-center">
-                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow Your Mental Health Practice?</h3>
+                            <h2 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow Your Mental Health Practice?</h2>
                             <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8 font-light max-w-lg mx-auto">
                                 Connect with our expert consulting team today to get a complimentary practice assessment and a customized roadmap for sustainable patient acquisition.
                             </p>
@@ -697,7 +805,7 @@
                             <img width="612" height="408" src="karan.webp" alt="Dr. Karan Narwal" class="w-20 h-20 rounded-full object-cover flex-shrink-0 border-2 border-white shadow-md">
                             <div class="text-center sm:text-left">
                                 <div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">About the Author</div>
-                                <h4 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h4>
+                                <h3 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h3>
                                 <p class="text-slate-500 text-sm leading-relaxed">
                                     Dr. Karan Narwal is a clinical leader specializing in advanced neuromodulation treatments. As the founder of MyKohi, he guides practices in operational setup, marketing, and delivering high-quality patient care.
                                 </p>
@@ -823,7 +931,7 @@
                 <div class="lg:col-span-4">
                     <a href="/" class="inline-block mb-6">
                         <!-- Using the Blue variant because it stays visible but is iconic, or we can use the same logo with brightness-0 invert filter to make it pure white -->
-                        <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                        <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                             alt="MyKohi Logo" class="h-16 brightness-0 invert opacity-90">
                     </a>
                     <p class="text-slate-400 leading-relaxed mb-6 font-light max-w-sm">
@@ -1003,6 +1111,7 @@
         document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
     </script>
     <script defer src="/assets/cookie-consent.js"></script>
+    <script defer src="/assets/analytics-cro.js"></script>
 <script src="https://mykohi.com/site-capture.js" data-token="cmwmlsq3p0012ojgqgl03jhtj" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 

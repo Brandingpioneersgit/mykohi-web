@@ -40,8 +40,7 @@
     <meta name="twitter:title" content="The Future of Mental Health Treatment - TMS &amp; Neuromodulation">
     <meta name="twitter:description" content="Neuromodulation and TMS are leading a psychiatric Renaissance. Learn why these technologies represent the future of mental health treatment.">
     <meta name="twitter:image" content="https://mykohi.com/img/covers/future-of-mental-health.png">
-    <link rel="icon" type="image/png"
-        href="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95">
+    <link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
 
 
     <style>
@@ -198,7 +197,8 @@
     }
     </script>
     <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=2">
+    <link rel="stylesheet" href="/assets/css/site.css?v=3">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body class="bg-[#f8fafc] text-slate-800 antialiased overflow-x-hidden">
@@ -221,7 +221,7 @@
         <div class="absolute inset-0 bg-white/70 backdrop-blur-xl border-b border-white/40"></div>
         <div class="max-w-[1500px] mx-auto px-6 h-20 flex items-center justify-between relative z-10">
             <a href="/" class="flex items-center gap-2 group">
-                <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                     alt="logo" class="h-16">
             </a>
 
@@ -521,7 +521,17 @@
             <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-slate-200/30 to-blue-200/30 rounded-full blur-[80px]"></div>
         </div>
 
-        <div class="max-w-[900px] mx-auto px-6 relative z-10 text-center">
+        <div class="max-w-[1300px] mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 text-left">
+                    <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs sm:text-sm text-slate-500">
+                <a href="/" class="hover:text-brand-600">Home</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <a href="/blog" class="hover:text-brand-600">Blog</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <span class="text-slate-700 font-medium">The Future of Mental Health Treatment - TMS &amp;...</span>
+            </nav>
 
             <!-- Category Badge -->
             <div class="mb-6">
@@ -536,12 +546,69 @@
             </h1>
 
             <!-- Author & Date -->
-            <div class="flex items-center justify-center gap-6 text-sm text-slate-500 font-medium">
+            <div class="flex items-center justify-start gap-6 text-sm text-slate-500 font-medium">
                 <div class="flex items-center gap-2">
                     <span>By Dr. Karan Narwal</span>
                 </div>
                 <div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
                 <span>February 25, 2025</span>
+            </div>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#hero-lead-form" data-cta="blog-future-of-mental-health_hero_assessment" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-brand-600 transition-all shadow-lg">Request Free Assessment</a>
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-future-of-mental-health_hero_schedule" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-white text-slate-800 rounded-xl text-sm font-bold border border-slate-200 hover:border-brand-300 transition-all">Book Strategy Call</a>
+                        <a href="tel:18334695644" data-cta="blog-future-of-mental-health_hero_call" data-cta-location="hero" class="inline-flex items-center justify-center px-4 py-3 bg-brand-50 text-brand-700 rounded-xl text-sm font-bold border border-brand-200 hover:bg-brand-100 transition-all font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                <div id="hero-lead-form" class="bg-white rounded-[1.75rem] border border-slate-200 p-6 md:p-7 shadow-xl shadow-slate-900/10 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Complimentary Audit · Non-PHI
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-display font-bold text-slate-900 mb-1">Free Practice Growth Audit</h2>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Get an actionable review of your clinic’s SEO, Google Maps, paid search, and intake funnel.</p>
+                    <form id="blog-future-of-mental-health-hero-form" data-form-type="assessment" accept-charset="UTF-8" action="https://app.formester.com/forms/LRWJorU4c/submissions" method="POST" class="space-y-3">
+                        <input type="hidden" name="lead_source" value="Blog Hero (blog-future-of-mental-health)">
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-future-of-mental-health-hero-form-name" class="sr-only">Full Name</label>
+                                <input id="blog-future-of-mental-health-hero-form-name" name="name" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-future-of-mental-health-hero-form-phone" class="sr-only">Phone Number</label>
+                                <input id="blog-future-of-mental-health-hero-form-phone" name="phone" type="tel" placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-future-of-mental-health-hero-form-email" class="sr-only">Work Email</label>
+                                <input id="blog-future-of-mental-health-hero-form-email" name="email" type="email" required placeholder="Work Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-future-of-mental-health-hero-form-practice" class="sr-only">Practice or Website</label>
+                                <input id="blog-future-of-mental-health-hero-form-practice" name="practice_name" type="text" required placeholder="Clinic / Website URL *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="blog-future-of-mental-health-hero-form-focus" class="sr-only">Primary Focus</label>
+                            <select id="blog-future-of-mental-health-hero-form-focus" name="services[]" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-700">
+                                <option value="">Select practice or growth goal...</option>
+                                <option value="TMS Clinic Marketing &amp; Growth">TMS Clinic Marketing &amp; Growth</option><option value="Ketamine / Spravato Clinic Growth">Ketamine / Spravato Clinic Growth</option><option value="Psychiatry Practice Growth">Psychiatry Practice Growth</option><option value="Mental Health / Behavioral Health Practice" selected>Mental Health / Behavioral Health Practice</option><option value="Addiction Treatment Practice">Addiction Treatment Practice</option><option value="Healthcare SEO, AEO &amp; GEO">Healthcare SEO, AEO &amp; GEO</option><option value="Google Ads / Paid Search">Google Ads / Paid Search</option><option value="Practice Development &amp; Operations">Practice Development &amp; Operations</option><option value="Strategic Advisory &amp; M&amp;A">Strategic Advisory &amp; M&amp;A</option>
+                            </select>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <div class="g-recaptcha" data-sitekey="6LeE7VItAAAAABTQF8a_CbVZaTwZZy3uD-JhSvrb"></div>
+                            <p data-form-error class="hidden mt-1.5 text-xs font-semibold text-rose-600"></p>
+                        </div>
+                        <button type="submit" data-cta="blog-future-of-mental-health-hero-form_submit" data-cta-location="hero_form" class="w-full py-3.5 px-5 bg-slate-900 hover:bg-brand-600 text-white rounded-xl font-bold text-sm transition-all shadow-lg cursor-pointer">Get Free Growth Assessment &rarr;</button>
+                        <p class="text-[11px] text-slate-500 leading-snug">Privacy notice: General practice inquiries only. Do not submit patient names, diagnoses, or PHI.</p>
+                    </form>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-future-of-mental-health-hero-form_book_call" data-cta-location="hero_form" class="text-brand-600 hover:underline">Book 1-on-1 Strategy Call &rarr;</a>
+                        <a href="tel:18334695644" data-cta="blog-future-of-mental-health-hero-form_call" data-cta-location="hero_form" class="text-slate-700 hover:text-brand-600 font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                </div>
             </div>
         </div>
     </section>
@@ -593,6 +660,15 @@
                 </ul>
             </nav>
 
+                
+                    <div data-sidebar-cta class="mt-6 p-4 rounded-2xl bg-slate-900 text-white shadow-lg">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-brand-400 font-bold mb-1">Free Audit</p>
+                        <p class="text-sm font-display font-bold mb-3 leading-snug">Want Us to Review Your Practice Funnel?</p>
+                        <div class="space-y-2">
+                            <a href="/practice-assessment" data-cta="blog-future-of-mental-health_sidebar_assessment" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all">Get Free Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-future-of-mental-health_sidebar_book" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-all">Book Strategy Call</a>
+                        </div>
+                    </div>
                 </aside>
                 
                 <!-- Right Column: Article Content & Author/CTA Card -->
@@ -608,7 +684,7 @@
             <!-- Mobile/Tablet Table of Contents (Inline) -->
             <div class="lg:hidden bg-slate-50 border border-slate-100 rounded-2xl p-6 mb-8 max-w-md">
                 <span class="text-[10px] font-mono font-bold text-brand-600 uppercase tracking-widest block mb-2">On This Page</span>
-                <h4 class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</h4>
+                <p class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</p>
                 <ul class="space-y-2 border-l-2 border-slate-200 pl-4 list-none m-0">
                                         <li>
                         <a href="#why-are-tms-and-neuromodulation-based-therapy-gaining-momentum" class="block text-slate-600 hover:text-brand-600 transition-colors font-semibold text-sm">
@@ -648,20 +724,20 @@
 <p class='text-slate-600 leading-relaxed'>It’s one of those moments in history where a pivotal moment takes place. Where the nonconventional becomes the conventional. Where literally energy creates a movement. And no, I’m not talking about the Eagles winning the SuperBowl. That is something we aren’t surprised by. It’s a psychiatric Renaissance and we are here for it. I’m talking about neuromodulation for Mental Health, specifically Transcranial Magnetic Stimulation therapy, Transcranial Pulse Stimulation, Vagus Nerve Stimulation, and Transcranial Direct Current Stimulation.</p>
 <p class='text-slate-600 leading-relaxed'>Transcranial Magnetic Stimulation (TMS) and other neuromodulation-based therapies are becoming more mainstream than ever before. With substantial evidence of clinical and research based validation, broader insurance coverage, and a growing demand for alternative treatments beyond traditional medication, TMS is positioned as a key player in the future of psychiatric care.</p>
 <p class='text-slate-600 leading-relaxed'>Is it possible that we have reached the era where the “DaVincis” (Sir Anthony Barkers) and “Michelangelos” (Nolan Williams) of neuromodulation in psychiatry have brought forward this technology and its utilization? Heck yeah. And it’s only going to get more exciting, eye opening and available. So for mental health clinics looking to expand their offerings, adding TMS can be a game-changer but operational readiness is essential for success. You have to have the right tools, the right canvas, and the right artist. You have to have the right pieces, the right team and the right mindset to do this.</p>
-<h3 id='why-are-tms-and-neuromodulation-based-therapy-gaining-momentum' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Why are TMS and Neuromodulation-based therapy gaining momentum?</h3>
-<h4 id='1-rising-demand-for-alternative-and-effective-treatments' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>1. Rising Demand for Alternative and Effective Treatments</h4>
+<h2 id='why-are-tms-and-neuromodulation-based-therapy-gaining-momentum' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Why are TMS and Neuromodulation-based therapy gaining momentum?</h2>
+<h3 id='1-rising-demand-for-alternative-and-effective-treatments' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>1. Rising Demand for Alternative and Effective Treatments</h3>
 <p class='text-slate-600 leading-relaxed'>TMS has been FDA-approved for major and treatment resistant depression since 2008, but its adoption has surged in recent years as more patients seek drug-free and non-invasive options. As the trials support the efficacy and lack of side effects, there is noticeable durability and response to treatment that psychopharmacological approaches fail to achieve.</p>
 <p class='text-slate-600 leading-relaxed'>As research continues to support its effectiveness in conditions like OCD, anxiety, PTSD, and even chronic pain, the scope of its application is rapidly expanding. There’s this natural or organic context with TMS, with this understanding that based on treatment protocol and location, we can potentially treat many conditions and symptoms with effective TMS Therapy.</p>
-<h4 id='2-broader-insurance-coverage-and-reimbursement' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>2. Broader Insurance Coverage and Reimbursement</h4>
+<h3 id='2-broader-insurance-coverage-and-reimbursement' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>2. Broader Insurance Coverage and Reimbursement</h3>
 <p class='text-slate-600 leading-relaxed'>Initially, insurance coverage for TMS was limited. I remember that stone age. Faxing every piece of documentation, providing 10+ pages of collateral for a prior auth, and having to screen a population that can benefit from TMS but only being able to treat those with 5+ medication history.</p>
 <p class='text-slate-600 leading-relaxed'>Today, however, most major insurers cover TMS for treatment-resistant depression and are expanding coverage for other indications. This shift is lowering barriers to patient access and making it a more financially viable option for clinics. Requirements for coverage are improving, insurance plans are adapting coverage duration, and repeat sessions including maintenance therapy are being covered. Thank you baby Jesus!</p>
-<h4 id='3-acceptance-in-psychiatry-technological-advancements' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>3. Acceptance in Psychiatry & Technological Advancements</h4>
+<h3 id='3-acceptance-in-psychiatry-technological-advancements' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>3. Acceptance in Psychiatry & Technological Advancements</h3>
 <p class='text-slate-600 leading-relaxed'>The stigma around non-traditional psychiatric interventions is fading. More psychiatrists and mental health professionals are recognizing the benefits of neuromodulation and integrating it into their treatment plans. New developments in TMS technology, such as theta burst stimulation (SAINT) and personalized treatment protocols, are improving efficiency and outcomes.</p>
 <p class='text-slate-600 leading-relaxed'>We are understanding OCD so much better with the idea of provocation while in treatment or with the usage of TMS for off-label conditions such as ADHD, Anxiety and many more. Other neuromodulation techniques, including Transcranial Direct Current Stimulation (tDCS) and Vagus Nerve Stimulation (VNS), are also gaining traction.</p>
 <p class='text-slate-600 leading-relaxed'>---</p>
-<h3 id='preparing-your-practice-for-neuromodulation' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Preparing Your Practice for Neuromodulation</h3>
+<h2 id='preparing-your-practice-for-neuromodulation' class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Preparing Your Practice for Neuromodulation</h2>
 <p class='text-slate-600 leading-relaxed'>Integrating TMS into a mental health practice requires more than just purchasing a device. Thoughtful operational planning ensures clinical and financial success. There’s a lot of key components that have to be the framework of your practice, the blueprint for growth and the foundation for stability.</p>
-<h4 id='operational-considerations-for-tms' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>Operational Considerations for TMS:</h4>
+<h3 id='operational-considerations-for-tms' class='scroll-mt-24 text-xl font-display font-bold text-slate-900 mt-6 mb-3'>Operational Considerations for TMS:</h3>
 <ul class='space-y-4 my-6'>
                 <li class="flex items-start gap-3 text-slate-600">
                     <svg class="w-5 h-5 text-brand-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -698,20 +774,52 @@
 <p class='text-slate-600 leading-relaxed'>At <strong>MyKohi</strong>, we specialize in helping mental health clinics seamlessly incorporate TMS into their practice. From financial modeling to marketing strategies and operational setup, we provide the expertise needed to thrive in this growing field. If you're considering adding TMS to your clinic, contact us today to ensure a smooth and successful transition.</p>
 
 
-                        <h3 id='sources'
-                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h3>
+                        <div data-mid-article-cta class="my-8 p-6 rounded-2xl bg-gradient-to-r from-brand-50 to-blue-50 border border-brand-200 not-prose flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-700 mb-1">Complimentary Practice Review</p>
+                            <p class="font-display font-bold text-slate-900 text-lg leading-snug">See Where Qualified Patients Are Slipping Through Your Funnel</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <a href="/practice-assessment" data-cta="blog-future-of-mental-health_mid_assessment" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-all">Free Growth Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-future-of-mental-health_mid_book" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:border-brand-300 text-xs font-bold transition-all">Book Call</a>
+                        </div>
+                    </div>
+                    <h2 id='sources'
+                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h2>
                         <ul class='space-y-2 my-6 list-disc pl-5 text-slate-600 text-base'>
                             <li><a href="https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Brain Stimulation Therapies</a>, National Institute of Mental Health</li>
                             <li><a href="https://www.nimh.nih.gov/health/topics/depression" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Depression</a>, National Institute of Mental Health</li>
                             <li><a href="https://www.nimh.nih.gov/health/statistics/mental-illness" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Mental Illness statistics</a>, National Institute of Mental Health</li>
                         </ul>
 
-                    </article>
+                    
+    <div class="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200 not-prose">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Related MyKohi Services &amp; Next Steps</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/mental-health-marketing-agency" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Mental Health Marketing Agency</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/psychiatry-marketing" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Psychiatry Marketing</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/practice-development" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Mental Health Practice Development</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/practice-assessment" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Get Your Free Practice Growth Assessment</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </div>
+</article>
 
                     <!-- Inline Large CTA Card (Replaces sidebar card) -->
                     <div class="mt-16 bg-[#0a0f1d] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl shadow-slate-900/20 section-reveal max-w-[800px]">
                         <div class="relative z-10 max-w-2xl mx-auto text-center">
-                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow Your Mental Health Practice?</h3>
+                            <h2 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow Your Mental Health Practice?</h2>
                             <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8 font-light max-w-lg mx-auto">
                                 Connect with our expert consulting team today to get a complimentary practice assessment and a customized roadmap for sustainable patient acquisition.
                             </p>
@@ -732,7 +840,7 @@
                             <img width="612" height="408" src="karan.webp" alt="Dr. Karan Narwal" class="w-20 h-20 rounded-full object-cover flex-shrink-0 border-2 border-white shadow-md">
                             <div class="text-center sm:text-left">
                                 <div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">About the Author</div>
-                                <h4 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h4>
+                                <h3 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h3>
                                 <p class="text-slate-500 text-sm leading-relaxed">
                                     Dr. Karan Narwal is a clinical leader specializing in advanced neuromodulation treatments. As the founder of MyKohi, he guides practices in operational setup, marketing, and delivering high-quality patient care.
                                 </p>
@@ -858,7 +966,7 @@
                 <div class="lg:col-span-4">
                     <a href="/" class="inline-block mb-6">
                         <!-- Using the Blue variant because it stays visible but is iconic, or we can use the same logo with brightness-0 invert filter to make it pure white -->
-                        <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                        <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                             alt="MyKohi Logo" class="h-16 brightness-0 invert opacity-90">
                     </a>
                     <p class="text-slate-400 leading-relaxed mb-6 font-light max-w-sm">
@@ -1038,6 +1146,7 @@
         document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
     </script>
     <script defer src="/assets/cookie-consent.js"></script>
+    <script defer src="/assets/analytics-cro.js"></script>
 <script src="https://mykohi.com/site-capture.js" data-token="cmwmlsq3p0012ojgqgl03jhtj" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 

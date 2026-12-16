@@ -41,8 +41,7 @@
     <meta name="twitter:title" content="The TMS Dip: When It Gets Worse Before It Gets Way Better">
     <meta name="twitter:description" content="Let’s talk about something we see often but isn’t talked about enough in the world of Transcranial Magnetic Stimulation: The TMS Dip.">
     <meta name="twitter:image" content="https://mykohi.com/img/covers/tms-dip.png">
-    <link rel="icon" type="image/png"
-        href="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95">
+    <link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
 
 
     <style>
@@ -199,7 +198,8 @@
     }
     </script>
     <!-- Site styles and fonts (self-hosted; rebuild with: npm run build:css) -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=2">
+    <link rel="stylesheet" href="/assets/css/site.css?v=3">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body class="bg-[#f8fafc] text-slate-800 antialiased overflow-x-hidden">
@@ -222,7 +222,7 @@
         <div class="absolute inset-0 bg-white/70 backdrop-blur-xl border-b border-white/40"></div>
         <div class="max-w-[1500px] mx-auto px-6 h-20 flex items-center justify-between relative z-10">
             <a href="/" class="flex items-center gap-2 group">
-                <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                     alt="logo" class="h-16">
             </a>
 
@@ -522,7 +522,17 @@
             <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-slate-200/30 to-blue-200/30 rounded-full blur-[80px]"></div>
         </div>
 
-        <div class="max-w-[900px] mx-auto px-6 relative z-10 text-center">
+        <div class="max-w-[1300px] mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <div class="lg:col-span-7 text-left">
+                    <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="mb-4 text-xs sm:text-sm text-slate-500">
+                <a href="/" class="hover:text-brand-600">Home</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <a href="/blog" class="hover:text-brand-600">Blog</a>
+                <span class="mx-1.5 text-slate-300">/</span>
+                <span class="text-slate-700 font-medium">The TMS Dip: When It Gets Worse Before It Gets Wa...</span>
+            </nav>
 
             <!-- Category Badge -->
             <div class="mb-6">
@@ -537,12 +547,69 @@
             </h1>
 
             <!-- Author & Date -->
-            <div class="flex items-center justify-center gap-6 text-sm text-slate-500 font-medium">
+            <div class="flex items-center justify-start gap-6 text-sm text-slate-500 font-medium">
                 <div class="flex items-center gap-2">
                     <span>By Dr. Karan Narwal</span>
                 </div>
                 <div class="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
                 <span>June 8, 2025</span>
+            </div>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#hero-lead-form" data-cta="blog-tms-dip_hero_assessment" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-brand-600 transition-all shadow-lg">Request Free Assessment</a>
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-tms-dip_hero_schedule" data-cta-location="hero" class="inline-flex items-center justify-center px-5 py-3 bg-white text-slate-800 rounded-xl text-sm font-bold border border-slate-200 hover:border-brand-300 transition-all">Book Strategy Call</a>
+                        <a href="tel:18334695644" data-cta="blog-tms-dip_hero_call" data-cta-location="hero" class="inline-flex items-center justify-center px-4 py-3 bg-brand-50 text-brand-700 rounded-xl text-sm font-bold border border-brand-200 hover:bg-brand-100 transition-all font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                <div id="hero-lead-form" class="bg-white rounded-[1.75rem] border border-slate-200 p-6 md:p-7 shadow-xl shadow-slate-900/10 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Complimentary Audit · Non-PHI
+                    </div>
+                    <h2 class="text-xl md:text-2xl font-display font-bold text-slate-900 mb-1">Free Practice Growth Audit</h2>
+                    <p class="text-xs text-slate-500 mb-4 leading-relaxed">Get an actionable review of your clinic’s SEO, Google Maps, paid search, and intake funnel.</p>
+                    <form id="blog-tms-dip-hero-form" data-form-type="assessment" accept-charset="UTF-8" action="https://app.formester.com/forms/LRWJorU4c/submissions" method="POST" class="space-y-3">
+                        <input type="hidden" name="lead_source" value="Blog Hero (blog-tms-dip)">
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-tms-dip-hero-form-name" class="sr-only">Full Name</label>
+                                <input id="blog-tms-dip-hero-form-name" name="name" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-tms-dip-hero-form-phone" class="sr-only">Phone Number</label>
+                                <input id="blog-tms-dip-hero-form-phone" name="phone" type="tel" placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="blog-tms-dip-hero-form-email" class="sr-only">Work Email</label>
+                                <input id="blog-tms-dip-hero-form-email" name="email" type="email" required placeholder="Work Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                            <div>
+                                <label for="blog-tms-dip-hero-form-practice" class="sr-only">Practice or Website</label>
+                                <input id="blog-tms-dip-hero-form-practice" name="practice_name" type="text" required placeholder="Clinic / Website URL *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="blog-tms-dip-hero-form-focus" class="sr-only">Primary Focus</label>
+                            <select id="blog-tms-dip-hero-form-focus" name="services[]" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm text-slate-700">
+                                <option value="">Select practice or growth goal...</option>
+                                <option value="TMS Clinic Marketing &amp; Growth" selected>TMS Clinic Marketing &amp; Growth</option><option value="Ketamine / Spravato Clinic Growth">Ketamine / Spravato Clinic Growth</option><option value="Psychiatry Practice Growth">Psychiatry Practice Growth</option><option value="Mental Health / Behavioral Health Practice">Mental Health / Behavioral Health Practice</option><option value="Addiction Treatment Practice">Addiction Treatment Practice</option><option value="Healthcare SEO, AEO &amp; GEO">Healthcare SEO, AEO &amp; GEO</option><option value="Google Ads / Paid Search">Google Ads / Paid Search</option><option value="Practice Development &amp; Operations">Practice Development &amp; Operations</option><option value="Strategic Advisory &amp; M&amp;A">Strategic Advisory &amp; M&amp;A</option>
+                            </select>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <div class="g-recaptcha" data-sitekey="6LeE7VItAAAAABTQF8a_CbVZaTwZZy3uD-JhSvrb"></div>
+                            <p data-form-error class="hidden mt-1.5 text-xs font-semibold text-rose-600"></p>
+                        </div>
+                        <button type="submit" data-cta="blog-tms-dip-hero-form_submit" data-cta-location="hero_form" class="w-full py-3.5 px-5 bg-slate-900 hover:bg-brand-600 text-white rounded-xl font-bold text-sm transition-all shadow-lg cursor-pointer">Get Free Growth Assessment &rarr;</button>
+                        <p class="text-[11px] text-slate-500 leading-snug">Privacy notice: General practice inquiries only. Do not submit patient names, diagnoses, or PHI.</p>
+                    </form>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-tms-dip-hero-form_book_call" data-cta-location="hero_form" class="text-brand-600 hover:underline">Book 1-on-1 Strategy Call &rarr;</a>
+                        <a href="tel:18334695644" data-cta="blog-tms-dip-hero-form_call" data-cta-location="hero_form" class="text-slate-700 hover:text-brand-600 font-mono">1-833-4MY-KOHI</a>
+                    </div>
+                </div>
+                </div>
             </div>
         </div>
     </section>
@@ -607,6 +674,15 @@
                         </ul>
                     </nav>
 
+                
+                    <div data-sidebar-cta class="mt-6 p-4 rounded-2xl bg-slate-900 text-white shadow-lg">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-brand-400 font-bold mb-1">Free Audit</p>
+                        <p class="text-sm font-display font-bold mb-3 leading-snug">Want Us to Review Your Practice Funnel?</p>
+                        <div class="space-y-2">
+                            <a href="/practice-assessment" data-cta="blog-tms-dip_sidebar_assessment" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all">Get Free Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-tms-dip_sidebar_book" data-cta-location="sidebar" class="block w-full text-center py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-all">Book Strategy Call</a>
+                        </div>
+                    </div>
                 </aside>
 
                 <!-- Right Column: Article Content & Author/CTA Card -->
@@ -625,7 +701,7 @@
                             <span
                                 class="text-[10px] font-mono font-bold text-brand-600 uppercase tracking-widest block mb-2">On
                                 This Page</span>
-                            <h4 class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</h4>
+                            <p class="font-display font-bold text-slate-900 text-base mb-3">Table of Contents</p>
                             <ul class="space-y-2 border-l-2 border-slate-200 pl-4 list-none m-0">
                                 <li>
                                     <a href="#so-what-exactly-is-the-tms-dip"
@@ -683,9 +759,9 @@
                             is failing. And no, we’re not sugarcoating it. In fact, if you or someone you love is going
                             through TMS and suddenly feels like things are getting worse instead of better, don’t panic.
                             That dip might just mean the treatment is actually working.</p>
-                        <h3 id='so-what-exactly-is-the-tms-dip'
+                        <h2 id='so-what-exactly-is-the-tms-dip'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>So… what
-                            exactly is the TMS Dip?</h3>
+                            exactly is the TMS Dip?</h2>
                         <p class='text-slate-600 leading-relaxed'>The “TMS Dip” is a temporary period, usually somewhere
                             between weeks 1 and 3 of treatment when patients may experience a slight or moderate
                             increase of their depression or anxiety symptoms. For some, it’s a subtle shift and for
@@ -696,9 +772,9 @@
                             sign of failure. It’s often a <strong>sign of neurological activation</strong>—the kind that precedes
                             meaningful healing. This is a sign on some increase in processing, kind of like an active
                             recognition how severe things are.</p>
-                        <h3 id='think-of-it-like-emotional-physical-therapy'
+                        <h2 id='think-of-it-like-emotional-physical-therapy'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Think of it
-                            like emotional physical therapy</h3>
+                            like emotional physical therapy</h2>
                         <p class='text-slate-600 leading-relaxed'>Ever start physical therapy and feel sore afterward?
                             That soreness isn’t a setback, it’s your body waking up, re-engaging, and being challenged
                             to move in ways it forgot. The TMS Dip is kind of like that, but for your brain. TMS uses
@@ -710,9 +786,19 @@
                             what I’ve been living with?” This initial acknowledgment can feel overwhelming, but it’s
                             actually one of the clearest signs that the brain is beginning to process, reorganize, and
                             re-engage.</p>
-                        <h3 id='clinically-speaking-awareness-before-relief'
+                        <div data-mid-article-cta class="my-8 p-6 rounded-2xl bg-gradient-to-r from-brand-50 to-blue-50 border border-brand-200 not-prose flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-[11px] font-mono font-bold uppercase tracking-widest text-brand-700 mb-1">Complimentary Practice Review</p>
+                            <p class="font-display font-bold text-slate-900 text-lg leading-snug">See Where Qualified Patients Are Slipping Through Your Funnel</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <a href="/practice-assessment" data-cta="blog-tms-dip_mid_assessment" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition-all">Free Growth Assessment</a>
+                            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Ze2FOwV9hUTWF0gMWLds-6AoV3ufK8GtgCnER5uYW6NrawmnKZm_OxKqApEkcsLrrxyQ-ya3I" target="_blank" rel="noopener" data-booking-cta data-cta="blog-tms-dip_mid_book" data-cta-location="mid_article" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:border-brand-300 text-xs font-bold transition-all">Book Call</a>
+                        </div>
+                    </div>
+                    <h2 id='clinically-speaking-awareness-before-relief'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Clinically
-                            speaking: Awareness before relief</h3>
+                            speaking: Awareness before relief</h2>
                         <p class='text-slate-600 leading-relaxed'>From a clinical standpoint, what’s happening during
                             the TMS Dip is incredibly important. Many providers believe this “worsening” is actually an
                             increased awareness of symptoms—not the emergence of new ones.</p>
@@ -720,9 +806,9 @@
                             effectively. Neural pathways are firing in ways they haven’t in a long time. Think of it
                             like a mental bandwidth upgrade—you’re suddenly getting more emotional data, which can feel
                             intense. But this awareness is often the first step toward breakthrough.</p>
-                        <h3 id='metaphor-time-because-you-know-we-love-a-good-one'
+                        <h2 id='metaphor-time-because-you-know-we-love-a-good-one'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Metaphor time
-                            (because you know we love a good one)</h3>
+                            (because you know we love a good one)</h2>
                         <p class='text-slate-600 leading-relaxed'>Imagine your symptoms, your depression, anxiety, or
                             trauma, have always been this little devil sitting on your shoulder. Whispering in your ear.
                             Subtle, sneaky, and always lingering. TMS doesn’t flip a switch and make that devil vanish
@@ -730,9 +816,9 @@
                         <p class='text-slate-600 leading-relaxed'>Suddenly, instead of a whisper, that devil is now
                             walking next to you, full-size, and hard to ignore. It’s heavier. More present. But now you
                             can see it, name it, and face it directly. That’s the shift. And it’s powerful.</p>
-                        <h3 id='your-clinics-job-walk-that-road-with-you'
+                        <h2 id='your-clinics-job-walk-that-road-with-you'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Your clinic's
-                            job? Walk that road with you</h3>
+                            job? Walk that road with you</h2>
                         <p class='text-slate-600 leading-relaxed'>At your clinic, they don’t just hand you a treatment
                             schedule and send you on your way. They should be with you through the entire
                             process—especially during the tough parts.</p>
@@ -767,18 +853,18 @@
                                     what’s happening inside your brain and why it matters.</span>
                             </li>
                         </ul>
-                        <h3 id='the-light-at-the-end-of-the-dip'
+                        <h2 id='the-light-at-the-end-of-the-dip'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>The light at
-                            the end of the Dip</h3>
+                            the end of the Dip</h2>
                         <p class='text-slate-600 leading-relaxed'>Here’s what we want you to know. The TMS Dip passes.
                             For the majority of patients, this phase lasts just a few days to a couple of weeks, and
                             what follows is often the emergence of clarity, emotional stability, and yes, hope. Many
                             patients say that once they move through the Dip, they feel like they’re finally feeling
                             again, but this time, with more control and less weight. They describe it as the fog
                             lifting, the autopilot turning off, and the beginning of real healing.</p>
-                        <h3 id='final-thoughts-trust-the-science-backed-process'
+                        <h2 id='final-thoughts-trust-the-science-backed-process'
                             class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Final
-                            thoughts: Trust the (science-backed) process</h3>
+                            thoughts: Trust the (science-backed) process</h2>
                         <p class='text-slate-600 leading-relaxed'>TMS isn’t a magic trick. It’s neuroscience in
                             action—steady, structured, and incredibly promising. If you’re going through the “Dip”, or
                             watching someone you care about go through it, remember: this is not the end of the story.
@@ -789,21 +875,43 @@
                         <p class='text-slate-600 leading-relaxed'>You’re healing.</p>
 
 
-                        <h3 id='sources'
-                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h3>
+                        <h2 id='sources'
+                            class='scroll-mt-24 text-2xl font-display font-bold text-slate-900 mt-8 mb-4'>Sources</h2>
                         <ul class='space-y-2 my-6 list-disc pl-5 text-slate-600 text-base'>
                             <li><a href="https://www.nimh.nih.gov/health/topics/brain-stimulation-therapies/brain-stimulation-therapies" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Brain Stimulation Therapies</a>, National Institute of Mental Health</li>
                             <li><a href="https://www.nimh.nih.gov/health/topics/depression" target="_blank" rel="noopener" class="text-brand-600 hover:underline">Depression</a>, National Institute of Mental Health</li>
                         </ul>
 
-                    </article>
+                    
+    <div class="mt-10 p-6 rounded-2xl bg-slate-50 border border-slate-200 not-prose">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Related MyKohi Services &amp; Next Steps</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/tms-clinic-marketing" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>TMS Clinic Marketing Services</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/seo-for-tms-clinics" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>SEO for TMS Clinics</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/google-business-profile-management" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Google Business Profile Management</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/practice-assessment" class="flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-sm font-semibold text-slate-800 hover:text-brand-600 transition-all">
+                <span>Get Your Free Practice Growth Assessment</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </div>
+</article>
 
                     <!-- Inline Large CTA Card (Replaces sidebar card) -->
                     <div
                         class="mt-16 bg-[#0a0f1d] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl shadow-slate-900/20 section-reveal max-w-[800px]">
                         <div class="relative z-10 max-w-2xl mx-auto text-center">
-                            <h3 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow
-                                Your Mental Health Practice?</h3>
+                            <h2 class="font-display font-bold text-2xl md:text-3xl mb-4 leading-tight">Ready to Grow
+                                Your Mental Health Practice?</h2>
                             <p
                                 class="text-slate-300 text-sm md:text-base leading-relaxed mb-8 font-light max-w-lg mx-auto">
                                 Connect with our expert consulting team today to get a complimentary practice assessment
@@ -830,7 +938,7 @@
                             <div class="text-center sm:text-left">
                                 <div class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">About the
                                     Author</div>
-                                <h4 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h4>
+                                <h3 class="font-display font-bold text-slate-900 text-lg mb-2">Dr. Karan Narwal</h3>
                                 <p class="text-slate-500 text-sm leading-relaxed">
                                     Dr. Karan Narwal is a clinical leader specializing in advanced neuromodulation
                                     treatments. As the founder of MyKohi, he guides practices in operational setup,
@@ -960,7 +1068,7 @@
                 <div class="lg:col-span-4">
                     <a href="/" class="inline-block mb-6">
                         <!-- Using the Blue variant because it stays visible but is iconic, or we can use the same logo with brightness-0 invert filter to make it pure white -->
-                        <img height="206" src="https://img1.wsimg.com/isteam/ip/f791d9b9-2f6c-4539-b9b3-61b4c8a8a446/Blue%20Minimalist%20Brain%20Bulb%20Logo%20Transparent.png/:/rs=w:206,h:206,cg:true,m/cr=w:206,h:206/qt=q:95"
+                        <img width="206" height="206" src="/img/brain-bulb-logo.webp"
                             alt="MyKohi Logo" class="h-16 brightness-0 invert opacity-90">
                     </a>
                     <p class="text-slate-400 leading-relaxed mb-6 font-light max-w-sm">
@@ -1140,6 +1248,7 @@
         document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
     </script>
     <script defer src="/assets/cookie-consent.js"></script>
+    <script defer src="/assets/analytics-cro.js"></script>
 <script src="https://mykohi.com/site-capture.js" data-token="cmwmlsq3p0012ojgqgl03jhtj" data-forms="direct" data-cc="1" async></script><!-- bp-site-capture -->
 </body>
 

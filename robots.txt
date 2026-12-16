@@ -3,8 +3,10 @@ Allow: /
 Allow: /sitemap.xml
 Disallow: /hero-demo
 Disallow: /thank-you
+Disallow: /onboarding
 Disallow: /admin-dashboard
 Disallow: /access-onboarding
+Disallow: /reports/
 Disallow: /reports/*.pdf
 Disallow: /reports/*.csv
 

@@ -9,12 +9,21 @@ const { execSync } = require('child_process');
 const DOMAIN = 'https://mykohi.com';
 
 // Pages that are not for search, even without a noindex tag.
-const EXCLUDE_FILES = ['hero-demo.html', 'thank-you.html', '404.html', 'onboarding.html'];
+const EXCLUDE_FILES = ['hero-demo.html', 'thank-you.html', '404.html', 'onboarding.html', 'admin-dashboard.html', 'access-onboarding.html'];
 
 // Priority and change frequency per page. Pages not listed get the defaults below.
 const SETTINGS = {
     'index.html': ['1.0', 'weekly'],
+    'mental-health-marketing-agency.html': ['0.95', 'weekly'],
     'tms-clinic-marketing.html': ['0.9', 'monthly'],
+    'ketamine-clinic-marketing.html': ['0.9', 'weekly'],
+    'psychiatry-marketing.html': ['0.9', 'weekly'],
+    'behavioral-health-marketing.html': ['0.9', 'weekly'],
+    'patient-acquisition-services.html': ['0.9', 'weekly'],
+    'google-business-profile-management.html': ['0.9', 'weekly'],
+    'healthcare-reputation-management.html': ['0.9', 'weekly'],
+    'case-studies.html': ['0.9', 'monthly'],
+    'practice-assessment.html': ['0.9', 'weekly'],
     'seo-for-tms-clinics.html': ['0.9', 'monthly'],
     'search-engine-optimization.html': ['0.9', 'weekly'],
     'ai-visibility.html': ['0.9', 'weekly'],
