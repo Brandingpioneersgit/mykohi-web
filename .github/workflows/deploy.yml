@@ -19,16 +19,35 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.VPS_SSH_KEY }}
 
+      # The server's SSH host keys are pinned here instead of fetched with ssh-keyscan on every run:
+      # keyscan from GitHub's runners kept timing out (Dec 2026), which failed the whole deploy.
+      # If the server is rebuilt and its host keys change, update these lines.
       - name: Add VPS to known_hosts
         run: |
           mkdir -p ~/.ssh
-          ssh-keyscan 72.61.224.90 >> ~/.ssh/known_hosts
+          cat >> ~/.ssh/known_hosts <<'EOF'
+          72.61.224.90 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEhQVI7VXJhhqC0iMq8h47TYCluwG66DXOSjeZevG6jcB6FNlloQ3KmZFJmCj6oAgMfpsv5Hr+mpYxKtGvKTm5w=
+          72.61.224.90 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ2cGVOaMY18J1yw//UulyeKeOv3PKztB4TuvwYVWOjo
+          72.61.224.90 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC/9TR9hcyR5y850q+q4Utm1UTtlwtbZewo84+g0r0RLzYA3GQT995DG5f2ZM3uxxTE+qzmNPOF57KqEC6IKKFnz1X9TFcQWaXp7LuNOkhldyAzKEqgAaAtbFELbhHBFcPhudHYBcYbA3iOCHCTgevVSS0p+X04m6ah7lOkvqUo/hXHEnMqMMqxVCRrD9KETPT2FO8OmwPEl1fNFd6drMoaIFtl7xEyGVq+r+gls6BNKAZEwwEpbBSVxvgJTPp1Y5IojcBkvRpW6lz4Kd+9bjnNFCkjorrLO7DQj4VMZQnSTnPvq3zDOyX5hwQ1v1ua4hZAaXkX9HB+2brt5m0oLtwLc1M3guz35+AiX2Zhx3FQdPJTbAJp9LsZ3tAX4nvsywRrYS9dmY98RvmKWso72HBLETiqZiSejomR5agPgi2MJuKCLvgje2tugR6ZggA1bLCMP6J6yBykIFkhQy+9KFYZ/cl7zS1kAUa2R5ruC2ERrZCTXB0zxHW7E1EfdZZVuGE=
+          EOF
 
       - name: Deploy to VPS
+        env:
+          GIT_SSH_COMMAND: ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4
         run: |
           git remote add vps ssh://root@72.61.224.90/home/mykohi.com/repo.git
-          git push -f vps main
+          for i in 1 2 3 4 5; do
+            git push -f vps main && exit 0
+            echo "Push attempt $i failed; retrying in $((i * 15)) s"
+            sleep $((i * 15))
+          done
+          exit 1
 
       - name: Reload OpenLiteSpeed
         run: |
-          ssh -o StrictHostKeyChecking=no root@72.61.224.90 "systemctl reload lsws || /usr/local/lsws/bin/lswsctrl reload || true"
+          for i in 1 2 3 4 5; do
+            ssh -o ConnectTimeout=30 root@72.61.224.90 "systemctl reload lsws || /usr/local/lsws/bin/lswsctrl reload || true" && exit 0
+            echo "Reload attempt $i failed; retrying in $((i * 15)) s"
+            sleep $((i * 15))
+          done
+          exit 1
