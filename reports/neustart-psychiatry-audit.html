@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuStart Psychiatry Audit | MyKohi</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
+<style>
+:root {
+  /* MyKohi brand: Syne display, Inter body, Space Grotesk data, brand blues on the site's light ground. */
+  --bg: #f6f8fb; --sheet: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --track: #e0f2fe;
+  --brand: #0ea5e9; --accent: #0369a1; --accent-dark: #0c4a6e; --crit: #be123c; --crit-bg: #ffe4e6; --high: #92400e; --high-bg: #fef3c7; --med: #334155; --med-bg: #f1f5f9;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif; --display: "Syne", "Inter", Arial, sans-serif; --mono: "Space Grotesk", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.meta { font-size: 12px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.score { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.num { font-size: 96px; line-height: .85; font-weight: 800; letter-spacing: -.04em; color: var(--crit); }
+.num small { font-size: 22px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.grade { display: grid; gap: 2px; padding-bottom: 2px; }
+.grade b { font-size: 17px; }
+.grade span { font-size: 12px; color: var(--muted); }
+.verdict { margin: 16px 0 0; font-size: 15px; max-width: 58ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.tally span { display: inline-flex; gap: 6px; align-items: center; }
+.meters { display: grid; gap: 11px; }
+.meters h2 { margin-bottom: 2px; }
+.m { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 13px; }
+.m .w { color: var(--muted); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
+.bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.m .v { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+.fix ol { margin: 10px 0 0; padding: 0 0 0 20px; columns: 2 340px; column-gap: 36px; }
+.fix li { margin: 0 0 8px; break-inside: avoid; }
+.fix b { font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-items: start; }
+section.cat { min-width: 0; }
+.cat header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fg); padding-bottom: 5px; }
+.cat h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.cat header span { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chip { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 0; border-radius: 3px; text-align: center; height: max-content; }
+.c { color: var(--crit); background: var(--crit-bg); }
+.h { color: var(--high); background: var(--high-bg); }
+.g { color: var(--med); background: var(--med-bg); }
+.tally .chip { padding: 2px 7px; }
+.row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row em { font-style: normal; color: var(--muted); }
+.row code { font-family: var(--mono); font-size: 12px; }
+footer.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--fg); padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+footer.notes h2 { color: var(--fg); margin-bottom: 6px; }
+footer.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .summary, .findings, footer.notes { grid-template-columns: minmax(0, 1fr); }
+  .m { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px; gap: 8px; }
+  .num { font-size: 80px; }
+}
+
+/* MyKohi brand layer */
+.sheet { border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+h1, .cat h3, .num, .grade b { font-family: var(--display); }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+header.top { align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--brand); gap: 16px 24px; padding-bottom: 16px; justify-content: flex-start; }
+.brand-logo { height: 76px; width: auto; flex: none; display: block; }
+.titles { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 9999px; text-decoration: none; transition: background .15s; }
+.dl:hover { background: var(--accent-dark); }
+.dl:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+.dl svg { width: 16px; height: 16px; }
+.bar { background: var(--track); }
+.bar i { background: var(--brand); }
+.m .v, .cat header span { color: var(--accent); }
+.cat header { border-bottom: 2px solid var(--brand); }
+.fix { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; }
+.fix h2 { color: var(--accent); }
+footer.notes { border-top: 2px solid var(--brand); }
+.brand-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.brand-foot b { font-family: var(--display); color: var(--accent); font-weight: 700; }
+.brand-foot a { color: var(--accent); text-decoration: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .dl { display: none; }
+}
+</style>
+<style>h1{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <a href="https://mykohi.com/" aria-label="MyKohi home"><img class="brand-logo" src="/img/brain-bulb-logo.png" alt="MyKohi" width="206" height="206"></a>
+    <div class="titles"><h1>Website &amp; On-Page SEO Audit: neustartpsychiatry.com</h1>
+      <div class="meta mono">NeuStart Psychiatry &amp; TMS, Salem &amp; Portland OR · Audited 18 Dec 2026 · 52 URLs crawled</div></div>
+    <a class="dl" href="neustart-psychiatry-audit.pdf" download="NeuStart-Psychiatry-SEO-Audit-MyKohi.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
+  </header>
+  <div class="summary"><div>
+      <div class="score"><div class="num mono">33<small>/100</small></div><div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div></div>
+      <p class="verdict">AdRoll retargeting and about 25 ad-tech and data-broker services load on every page, including depression and TMS pages, before visitors respond to the cookie banner. Pages weigh up to 15 MB and take 14–72 seconds to show their main content on mobile. The footer sends visitors to the WordPress login, and most pages have no H1 and a shared meta description.</p>
+      <div class="tally" aria-label="Findings by severity"><span><b class="chip c">Critical</b> <b class="mono">2</b></span><span><b class="chip h">High</b> <b class="mono">14</b></span><span><b class="chip g">Medium</b> <b class="mono">11</b></span></div>
+    </div>
+    <div class="meters"><h2>Score by area <span style="text-transform:none;letter-spacing:0;font-weight:400">(weight in brackets)</span></h2>
+<div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:10%"></i></div><div class="v">10/100</div></div>
+<div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:15%"></i></div><div class="v">15/100</div></div>
+<div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:35%"></i></div><div class="v">35/100</div></div>
+<div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:35%"></i></div><div class="v">35/100</div></div>
+<div class="m"><div>Content &amp; medical trust<span class="w">[25]</span></div><div class="bar"><i style="width:40%"></i></div><div class="v">40/100</div></div>
+<div class="m"><div>Local SEO<span class="w">[15]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+</div></div>
+  <section class="fix"><h2>Fix first</h2><ol><li><b>Switch off AdRoll and the ad-tech tags today,</b> make the cookie banner block all tracking until consent, and review with HIPAA counsel.</li><li><b>Compress and resize the images</b> (15 MB pages) to bring mobile load times down from 28–72 s.</li><li><b>Fix the footer "No Surprises Act" link</b> and the two broken links, and fix the wrong phone number on Services.</li><li><b>Clean the sitemap:</b> remove the builder test page, Thank You, Opt-out, empty archives and author pages.</li><li><b>Give every page its own meta description and H1,</b> and add MedicalClinic schema for Salem and Portland.</li><li><b>Show 988 on every page,</b> correct the TMS claims, and add provider bios and profile pages.</li></ol></section>
+  <div class="findings">
+<section class="cat"><header><h3>Privacy, security &amp; accessibility</h3><span>10/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>Every page, including the depression and TMS pages, loads AdRoll retargeting through Google Tag Manager. With it come about 25 ad-tech and data-broker services, including LiveRamp, Tapad, Lotame, Taboola, Outbrain, The Trade Desk and DoubleClick. In our tests they fired before any choice was made on the cookie banner. On a psychiatry site this exposes who is looking for mental health care. HHS and the FTC treat that as a HIPAA and health-privacy risk. <em>40–42 third-party cookies set on load on each page tested.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Pinch-to-zoom is blocked (<code>maximum-scale=1</code>), so visitors with low vision can't enlarge text. <em>All 52 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Text fails color contrast throughout. <em>9 elements on the homepage, 22 on TMS and 15 on Depression.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>The sitemap lists author archives that reveal two WordPress login names, <code>neustartadmin</code> and <code>srussett</code>, which makes password-guessing easier.</p></div>
+</section>
+<section class="cat"><header><h3>Speed (mobile lab test)</h3><span>15/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>Pages take an extreme time to show their main content. Google's target is 2.5 s. <em>LCP is 28.5 s on the homepage, 14.0 s on TMS and 72.4 s on Depression Treatment.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The homepage downloads 15 MB, and the depression page 13 MB, almost all of it oversized images. <em>About 4 MB of savings on the homepage from modern image formats, and 11 MB on the depression page from correctly sized images.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The layout jumps while pages load. <em>CLS 0.345 on the homepage and 0.22 on the others. Google's limit is 0.1.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Slow server responses and unused code add to the delay. <em>530–630 ms server response, about 500 KB of unused JavaScript, and 2.5 s of render-blocking files on the homepage.</em></p></div>
+</section>
+<section class="cat"><header><h3>Technical &amp; crawl health</h3><span>35/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The footer's "No Surprises Act" link points to a WordPress editor preview (<code>/wp-admin/post.php?…mfn-live-builder</code>), so visitors land on the admin login screen. The real No Surprises Act page gets no links. <em>All 52 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The sitemap is full of pages that shouldn't be indexed: a page-builder test page (<code>/bebuilder-1948/</code>, titled "NeuStart Psychiatry Insights"), Thank You, Opt-out Preferences, an empty testimonials archive, and 18 thin tag and category archives. <em>24 of 52 sitemap URLs.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The strongest local page, "Depression Treatment in Portland and Salem Oregon" (1,036 words), gets no internal links, and neither does the TMS article.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Two links are broken: a placeholder link to <code>your_url_here</code> on Assessment Services, and <code>?page_id=1546</code> on Services. <em>Both return 404.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Page addresses carry leftover numbers and duplicates. <em><code>/current-patients-1581/</code>, <code>/tms-faq-1618/</code>, <code>/appointments-1648/</code>, <code>/medication-management-2/</code> and others.</em></p></div>
+</section>
+<section class="cat"><header><h3>On-page SEO &amp; schema</h3><span>35/100</span></header>
+<div class="row"><b class="chip h">High</b><p>Most pages share one meta description: "NeuStart - Offering Comprehensive Psychiatry and TMS Services Throughout Oregon". <em>46 of 52 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Most pages have no H1, and the homepage's only H1 is the word "Services". That includes TMS, Medication Management, Services, Contact and every article. <em>45 of 52 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>There is no structured data on any page: no MedicalClinic for Salem or Portland, no provider data and no FAQPage for the TMS FAQ.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Images have no alt text. <em>133 of 385 images.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>The Locations page is titled just "TMS in Oregon", and several titles are long. <em>10 titles over 60 characters.</em></p></div>
+</section>
+<section class="cat"><header><h3>Content &amp; medical trust</h3><span>40/100</span></header>
+<div class="row"><b class="chip h">High</b><p>There is no crisis or emergency information anywhere, on a site treating depression, PTSD and OCD. <em>988, 911 and "crisis" appear on 0 of 52 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The team page lists 13 clinicians by name and credentials only, with no bios, photos or profile pages. Patients can't choose a provider, and the clinicians can't rank for their own names.</p></div>
+<div class="row"><b class="chip h">High</b><p>The homepage calls TMS "FDA-approved" (devices are FDA-cleared) and lists it as treatment "for depression, OCD, PTSD and anxiety". The text below then explains that PTSD and anxiety are off-label.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Articles use hype in their titles, such as "A Game-Changer" and "A Revolutionary Approach", and are credited to the "neustartadmin" account with no clinician named.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Outdated or careless content is still live: the COVID-19 page ("Stay Home, Save Lives"), a © 2022 footer, and the name "JEnnifer Grant" on the team page.</p></div>
+</section>
+<section class="cat"><header><h3>Local SEO</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The Services page gives the wrong phone number: <code>(503) 279-1902</code> instead of (503) 379-1902.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The Contact page shows only the Salem address. Portland (975 SE Sandy Blvd, Suite 230) appears only on the Locations page.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>There are no patient reviews or Google rating on the site; the testimonials archive is empty.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Neither location has a page of its own, with services, providers, directions and map. The Locations page has 388 words.</p></div>
+</section>
+</div>
+  <footer class="notes">
+    <div><h2>How it was scored</h2><p>Each area was graded strictly on the evidence, then weighted. Medical trust and content carry the most weight because this is health information. Findings come from a full crawl of all 52 sitemap URLs on 18 Dec 2026 and checks on 92 outbound links.</p></div>
+    <div><h2>Lab results and basics that passed</h2><p>Lighthouse mobile scores (Performance, Accessibility, Best Practices, SEO): Home 35, 86, 78, 92. TMS 47, 85, 78, 97. Depression 45, 89, 78, 98. Every URL loads, all address versions redirect to one secure site, both clinic addresses and the main phone number are published, articles cite PubMed, and a cookie banner and No Surprises Act notice exist. Speed was tested in one simulated run per page.</p></div>
+    <div><h2>Not assessed</h2><p>Keyword rankings, traffic, backlinks, Google Business Profile and real-user Core Web Vitals were not assessed. They need account or tool access and are not part of the score. We did not test what happens after a visitor accepts or declines cookies. HIPAA and FDA points are flags for review, not legal advice.</p></div>
+  </footer>
+  <div class="brand-foot"><span>Prepared by <b>MyKohi</b>, the growth engine for mental health practices</span><span><a href="https://mykohi.com/">mykohi.com</a> · Info@mykohi.com</span></div>
+</main>
+</body>
+</html>

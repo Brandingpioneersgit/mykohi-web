@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Blume Psychiatric Audit | MyKohi</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
+<style>
+:root {
+  /* MyKohi brand: Syne display, Inter body, Space Grotesk data, brand blues on the site's light ground. */
+  --bg: #f6f8fb; --sheet: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --track: #e0f2fe;
+  --brand: #0ea5e9; --accent: #0369a1; --accent-dark: #0c4a6e; --crit: #be123c; --crit-bg: #ffe4e6; --high: #92400e; --high-bg: #fef3c7; --med: #334155; --med-bg: #f1f5f9;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif; --display: "Syne", "Inter", Arial, sans-serif; --mono: "Space Grotesk", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.meta { font-size: 12px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.score { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.num { font-size: 96px; line-height: .85; font-weight: 800; letter-spacing: -.04em; color: var(--crit); }
+.num small { font-size: 22px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.grade { display: grid; gap: 2px; padding-bottom: 2px; }
+.grade b { font-size: 17px; }
+.grade span { font-size: 12px; color: var(--muted); }
+.verdict { margin: 16px 0 0; font-size: 15px; max-width: 58ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.tally span { display: inline-flex; gap: 6px; align-items: center; }
+.meters { display: grid; gap: 11px; }
+.meters h2 { margin-bottom: 2px; }
+.m { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 13px; }
+.m .w { color: var(--muted); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
+.bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.m .v { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+.fix ol { margin: 10px 0 0; padding: 0 0 0 20px; columns: 2 340px; column-gap: 36px; }
+.fix li { margin: 0 0 8px; break-inside: avoid; }
+.fix b { font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-items: start; }
+section.cat { min-width: 0; }
+.cat header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fg); padding-bottom: 5px; }
+.cat h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.cat header span { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chip { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 0; border-radius: 3px; text-align: center; height: max-content; }
+.c { color: var(--crit); background: var(--crit-bg); }
+.h { color: var(--high); background: var(--high-bg); }
+.g { color: var(--med); background: var(--med-bg); }
+.tally .chip { padding: 2px 7px; }
+.row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row em { font-style: normal; color: var(--muted); }
+.row code { font-family: var(--mono); font-size: 12px; }
+footer.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--fg); padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+footer.notes h2 { color: var(--fg); margin-bottom: 6px; }
+footer.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .summary, .findings, footer.notes { grid-template-columns: minmax(0, 1fr); }
+  .m { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px; gap: 8px; }
+  .num { font-size: 80px; }
+}
+
+/* MyKohi brand layer */
+.sheet { border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+h1, .cat h3, .num, .grade b { font-family: var(--display); }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+header.top { align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--brand); gap: 16px 24px; padding-bottom: 16px; justify-content: flex-start; }
+.brand-logo { height: 76px; width: auto; flex: none; display: block; }
+.titles { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 9999px; text-decoration: none; transition: background .15s; }
+.dl:hover { background: var(--accent-dark); }
+.dl:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+.dl svg { width: 16px; height: 16px; }
+.bar { background: var(--track); }
+.bar i { background: var(--brand); }
+.m .v, .cat header span { color: var(--accent); }
+.cat header { border-bottom: 2px solid var(--brand); }
+.fix { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; }
+.fix h2 { color: var(--accent); }
+footer.notes { border-top: 2px solid var(--brand); }
+.brand-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.brand-foot b { font-family: var(--display); color: var(--accent); font-weight: 700; }
+.brand-foot a { color: var(--accent); text-decoration: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .dl { display: none; }
+}
+</style>
+<style>h1{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <a href="https://mykohi.com/" aria-label="MyKohi home"><img class="brand-logo" src="/img/brain-bulb-logo.png" alt="MyKohi" width="206" height="206"></a>
+    <div class="titles"><h1>Website &amp; On-Page SEO Audit: hellonovablumepsychiatriccare.com</h1>
+      <div class="meta mono">Nova Blume Psychiatric Care PLLC, telehealth psychiatry in Florida · Audited 18 Dec 2026 · 3 pages crawled</div></div>
+    <a class="dl" href="nova-blume-psychiatric-audit.pdf" download="Nova-Blume-Psychiatric-Care-SEO-Audit-MyKohi.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
+  </header>
+  <div class="summary"><div>
+      <div class="score"><div class="num mono">43<small>/100</small></div><div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div></div>
+      <p class="verdict">The site is clear, honest and fast, with transparent prices, a defined scope and the 988 crisis line. But it is built to inform visitors who already know the practice, not to be found. Everything sits on one page, there's no structured data or analytics, the site runs at two addresses, and a blank lab order form on the practice's letterhead is public.</p>
+      <div class="tally" aria-label="Findings by severity"><span><b class="chip h">High</b> <b class="mono">8</b></span><span><b class="chip g">Medium</b> <b class="mono">12</b></span></div>
+    </div>
+    <div class="meters"><h2>Score by area <span style="text-transform:none;letter-spacing:0;font-weight:400">(weight in brackets)</span></h2>
+<div class="m"><div>Local SEO<span class="w">[15]</span></div><div class="bar"><i style="width:35%"></i></div><div class="v">35/100</div></div>
+<div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:40%"></i></div><div class="v">40/100</div></div>
+<div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:40%"></i></div><div class="v">40/100</div></div>
+<div class="m"><div>Content &amp; medical trust<span class="w">[25]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:45%"></i></div><div class="v">45/100</div></div>
+<div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:60%"></i></div><div class="v">60/100</div></div>
+</div></div>
+  <section class="fix"><h2>Fix first</h2><ol><li><b>Pick one address</b> and redirect the other to it: <code>www</code> or not, but not both.</li><li><b>Take the lab order form off the public site</b> and keep it inside the patient portal.</li><li><b>Build service pages</b> for ADHD, anxiety, depression and medication management, plus a Florida telehealth page.</li><li><b>Add MedicalBusiness and Person schema</b> with Tabatha's credentials, services, prices and service area.</li><li><b>Make the flyer and the homepage list the same services</b>, and fix the in-person wording and repeated credentials.</li><li><b>Install analytics</b> and track clicks to Headway and Florida Behavioral Health Associates.</li></ol></section>
+  <div class="findings">
+<section class="cat"><header><h3>Content &amp; medical trust</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The whole practice is one long page. ADHD, anxiety, depression and medication management are short sections, not pages, so the site can't rank for searches like "ADHD psychiatric care in Florida". <em>3 indexable URLs in total.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>The flyer and the homepage describe different services. The flyer offers GeneSight testing, ongoing talk therapy, accommodation and ESA letters, neuropsychological referrals and lab orders. The homepage lists therapy only as a referral and mentions none of the others.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The in-person message contradicts itself: "beginning in 2027, in-person visits will be available" is followed directly by "in-person visits are available".</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Copy needs a tidy: the credentials line appears twice in a row ("MA, MSN, APRN, PMHNP-BC MA, MSN, APRN, PMHNP-BC"), and "Qb Check testing" has a $250 price but no explanation.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>There are no articles answering patient questions, and Tabatha's Florida APRN license number isn't shown, which patients and Google both use to judge trust.</p></div>
+</section>
+<section class="cat"><header><h3>Local SEO</h3><span>35/100</span></header>
+<div class="row"><b class="chip h">High</b><p>No address, city or map appears anywhere. The only place mentioned is the Tampa Bay area, as a future in-person option, so the site can't compete in Florida or Tampa searches. <em>"Tampa" appears 3 times; no Florida city pages.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Patients book on two other websites, Florida Behavioral Health Associates for cash-pay and Headway for insurance. That's fine for patients, but the site can't see or count those bookings.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>No Google rating, reviews or Google Business Profile link appear on the site.</p></div>
+</section>
+<section class="cat"><header><h3>Technical &amp; crawl health</h3><span>40/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The site runs at two addresses. <code>www.hellonovablumepsychiatriccare.com</code> loads the full site and declares itself the main address, and so does the address without "www". Google sees two identical sites splitting the same signals.</p></div>
+<div class="row"><b class="chip h">High</b><p>No analytics is installed, so there's no record of visits, where they came from, or how many people clicked through to book.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The sitemap lists only the homepage, the flyer and the lab order form.</p></div>
+<div class="row"><b class="chip g">Medium</b><p><code>robots.txt</code> includes <code>Content-Signal</code> lines that search tools don't recognise, so Lighthouse marks the file invalid. <em>13 errors.</em></p></div>
+</section>
+<section class="cat"><header><h3>On-page SEO &amp; schema</h3><span>40/100</span></header>
+<div class="row"><b class="chip h">High</b><p>There is no structured data at all: nothing tells Google this is a psychiatric practice, who the provider is, her credentials, the services, prices or service area.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The homepage title and H1 ("Where Healing Begins" and "Where healing begins.") say nothing about psychiatry, ADHD or Florida.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Two print-out tools are indexed as pages: the shareable flyer and the lab order form. They're thin pages that compete with the homepage in search.</p></div>
+</section>
+<section class="cat"><header><h3>Speed (mobile lab test)</h3><span>60/100</span></header>
+<div class="row"><b class="chip g">Medium</b><p>The homepage is a little slow to show its main content and briefly freezes while scripts run. Google's target is 2.5 s. <em>LCP 3.6 s; 790 ms of blocking time; about 1.2 s of render-blocking files.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Some files have short cache times.</p></div>
+</section>
+<section class="cat"><header><h3>Privacy, security &amp; accessibility</h3><span>45/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The lab order page offers a blank lab requisition on the practice's letterhead, with the provider's credentials, phone, ICD-code fields and a signature line, for anyone to download or print. It's also listed for Google. Move it behind the patient portal so it can't be misused.</p></div>
+<div class="row"><b class="chip h">High</b><p>Much of the homepage text has too little color contrast to read easily. <em>32 elements on the homepage.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>The inquiry form stores names, emails and phone numbers through the site builder. It doesn't ask health questions, which is good, but confirm where entries are kept and who can see them.</p></div>
+</section>
+</div>
+  <footer class="notes">
+    <div><h2>How it was scored</h2><p>Each area was graded strictly on the evidence, then weighted. Medical trust and content carry the most weight because this is health information. Findings come from every URL in the sitemap and every link on the homepage, on 18 Dec 2026, plus checks of the external booking links.</p></div>
+    <div><h2>Lab results and basics that passed</h2><p>Lighthouse mobile scores (Performance, Accessibility, Best Practices, SEO): Home 63, 96, 100, 93. Flyer 97, 95, 100, 93. Lab order 86, 95, 100, 81. Page content is in the HTML, so search engines can read it. HTTPS is enforced, prices and cancellation fees are published, the scope of care and exclusions are explicit, 988 and 911 are shown, a cookie notice is in place, and the cash-pay booking link correctly lists Tabatha Sams.</p></div>
+    <div><h2>Not assessed</h2><p>Keyword rankings, traffic, backlinks, Google Business Profile and real-user Core Web Vitals were not assessed. They need account or tool access and are not part of the score. The Headway profile could not be opened by our checks. Licensing and HIPAA points are flags for review, not legal advice.</p></div>
+  </footer>
+  <div class="brand-foot"><span>Prepared by <b>MyKohi</b>, the growth engine for mental health practices</span><span><a href="https://mykohi.com/">mykohi.com</a> · Info@mykohi.com</span></div>
+</main>
+</body>
+</html>
