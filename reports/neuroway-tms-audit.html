@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroWay TMS Website &amp; SEO Audit | MyKohi</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/brain-bulb-logo.png">
+<style>
+:root {
+  /* MyKohi brand: Syne display, Inter body, Space Grotesk data, brand blues on the site's light ground. */
+  --bg: #f6f8fb; --sheet: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0; --track: #e0f2fe;
+  --brand: #0ea5e9; --accent: #0369a1; --accent-dark: #0c4a6e; --crit: #be123c; --crit-bg: #ffe4e6; --high: #92400e; --high-bg: #fef3c7; --med: #334155; --med-bg: #f1f5f9;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif; --display: "Syne", "Inter", Arial, sans-serif; --mono: "Space Grotesk", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 36px); display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; border-bottom: 2px solid var(--fg); padding-bottom: 12px; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.meta { font-size: 12px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+.score { display: flex; gap: 20px; align-items: flex-end; flex-wrap: wrap; }
+.num { font-size: 96px; line-height: .85; font-weight: 800; letter-spacing: -.04em; color: var(--crit); }
+.num small { font-size: 22px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
+.grade { display: grid; gap: 2px; padding-bottom: 2px; }
+.grade b { font-size: 17px; }
+.grade span { font-size: 12px; color: var(--muted); }
+.verdict { margin: 16px 0 0; font-size: 15px; max-width: 58ch; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 13px; }
+.tally span { display: inline-flex; gap: 6px; align-items: center; }
+.meters { display: grid; gap: 11px; }
+.meters h2 { margin-bottom: 2px; }
+.m { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 62px; gap: 12px; align-items: center; font-size: 13px; }
+.m .w { color: var(--muted); font-size: 11px; font-family: var(--mono); margin-left: 4px; }
+.bar { height: 10px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.m .v { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+h2 { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0; }
+.fix ol { margin: 10px 0 0; padding: 0 0 0 20px; columns: 2 340px; column-gap: 36px; }
+.fix li { margin: 0 0 8px; break-inside: avoid; }
+.fix b { font-weight: 600; }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-items: start; }
+section.cat { min-width: 0; }
+.cat header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--fg); padding-bottom: 5px; }
+.cat h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.cat header span { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chip { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 0; border-radius: 3px; text-align: center; height: max-content; }
+.c { color: var(--crit); background: var(--crit-bg); }
+.h { color: var(--high); background: var(--high-bg); }
+.g { color: var(--med); background: var(--med-bg); }
+.tally .chip { padding: 2px 7px; }
+.row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.row em { font-style: normal; color: var(--muted); }
+.row code { font-family: var(--mono); font-size: 12px; }
+footer.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--fg); padding-top: 14px; font-size: 12.5px; color: var(--muted); }
+footer.notes h2 { color: var(--fg); margin-bottom: 6px; }
+footer.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .summary, .findings, footer.notes { grid-template-columns: minmax(0, 1fr); }
+  .m { grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 54px; gap: 8px; }
+  .num { font-size: 80px; }
+}
+
+/* MyKohi brand layer */
+.sheet { border-radius: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+h1, .cat h3, .num, .grade b { font-family: var(--display); }
+h1 { font-size: 25px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+header.top { align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--brand); gap: 16px 24px; padding-bottom: 16px; justify-content: flex-start; }
+.brand-logo { height: 76px; width: auto; flex: none; display: block; }
+.titles { flex: 1 1 320px; min-width: 0; display: grid; gap: 4px; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 20px; border-radius: 9999px; text-decoration: none; transition: background .15s; }
+.dl:hover { background: var(--accent-dark); }
+.dl:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+.dl svg { width: 16px; height: 16px; }
+.bar { background: var(--track); }
+.bar i { background: var(--brand); }
+.m .v, .cat header span { color: var(--accent); }
+.cat header { border-bottom: 2px solid var(--brand); }
+.fix { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px 22px; }
+.fix h2 { color: var(--accent); }
+footer.notes { border-top: 2px solid var(--brand); }
+.brand-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.brand-foot b { font-family: var(--display); color: var(--accent); font-weight: 700; }
+.brand-foot a { color: var(--accent); text-decoration: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; }
+  .sheet { border: 0; border-radius: 0; box-shadow: none; max-width: none; }
+  .dl { display: none; }
+}
+</style>
+<style>h1{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <a href="https://mykohi.com/" aria-label="MyKohi home"><img class="brand-logo" src="/img/brain-bulb-logo.png" alt="MyKohi" width="206" height="206"></a>
+    <div class="titles"><h1>Website &amp; On-Page SEO Audit: neurowaytms.org</h1>
+      <div class="meta mono">NeuroWay TMS, Niceville FL · Audited 21 Dec 2026 · 7 URLs crawled</div></div>
+    <a class="dl" href="neuroway-tms-audit.pdf" download="NeuroWay-TMS-SEO-Audit-MyKohi.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download PDF</a>
+  </header>
+  <div class="summary"><div>
+      <div class="score"><div class="num mono">23<small>/100</small></div><div class="grade"><b>Poor</b><span>Strict weighted score across six areas</span></div></div>
+      <p class="verdict">Every page tells Google not to index it, so the site is invisible in search, and there is no working sitemap. The Contact page gives a placeholder address. Outcome figures are unsourced and don't match each other, and the testimonials reuse one stock photo and repeat one quote six times. Pages take 3.5–9.5 s just to start loading.</p>
+      <div class="tally" aria-label="Findings by severity"><span><b class="chip c">Critical</b> <b class="mono">5</b></span><span><b class="chip h">High</b> <b class="mono">16</b></span><span><b class="chip g">Medium</b> <b class="mono">10</b></span></div>
+    </div>
+    <div class="meters"><h2>Score by area <span style="text-transform:none;letter-spacing:0;font-weight:400">(weight in brackets)</span></h2>
+<div class="m"><div>Technical &amp; crawl health<span class="w">[20]</span></div><div class="bar"><i style="width:10%"></i></div><div class="v">10/100</div></div>
+<div class="m"><div>Privacy, security &amp; accessibility<span class="w">[10]</span></div><div class="bar"><i style="width:15%"></i></div><div class="v">15/100</div></div>
+<div class="m"><div>On-page SEO &amp; schema<span class="w">[20]</span></div><div class="bar"><i style="width:25%"></i></div><div class="v">25/100</div></div>
+<div class="m"><div>Content &amp; medical trust<span class="w">[25]</span></div><div class="bar"><i style="width:25%"></i></div><div class="v">25/100</div></div>
+<div class="m"><div>Speed (mobile lab test)<span class="w">[10]</span></div><div class="bar"><i style="width:30%"></i></div><div class="v">30/100</div></div>
+<div class="m"><div>Local SEO<span class="w">[15]</span></div><div class="bar"><i style="width:35%"></i></div><div class="v">35/100</div></div>
+</div></div>
+  <section class="fix"><h2>Fix first</h2><ol><li><b>Untick "Discourage search engines"</b> (Settings → Reading) today, then submit the sitemap in Google Search Console.</li><li><b>Replace "123 Medical Drive"</b> with 906 Palm Blvd S, and delete the "Hello world!" post.</li><li><b>Remove or source the 80/83% and 62/63% outcome figures,</b> and replace the repeated stock-photo testimonials with real, consented ones plus a "results vary" note.</li><li><b>Move both forms to a HIPAA-covered form service</b> with a BAA, and publish a Privacy Policy and Notice of Privacy Practices.</li><li><b>Add page caching and compress the 8–12 MB videos</b> to bring the 3.5–9.5 s server wait and 7 s mobile LCP down.</li><li><b>Install an SEO plugin:</b> write titles and meta descriptions with Niceville and TMS in them, add MedicalClinic schema, alt text, 988 crisis information and off-label notes.</li></ol></section>
+  <div class="findings">
+<section class="cat"><header><h3>Technical &amp; crawl health</h3><span>10/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>Every page tells Google not to index it or follow its links (<code>&lt;meta name="robots" content="noindex, nofollow"&gt;</code>). The usual cause is WordPress's "Discourage search engines" box left ticked after launch. As things stand, the site cannot appear in Google for "TMS Niceville" or anything else. <em>7 of 7 URLs; Lighthouse: "Page is blocked from indexing".</em></p></div>
+<div class="row"><b class="chip h">High</b><p>There is no working sitemap. <code>/sitemap.xml</code> redirects to <code>/wp-sitemap.xml</code>, which returns 404, because WordPress turns its sitemap off when indexing is discouraged. robots.txt doesn't list a sitemap either.</p></div>
+<div class="row"><b class="chip h">High</b><p>WordPress's default "Hello world!" post is still live, with its sample comment from "A WordPress Commenter", an open comment form and the author "Akash". <em><code>/hello-world/</code>, plus the RSS feed and author archive.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>No analytics or conversion tracking is installed: no Google Analytics 4, Tag Manager, Search Console tag or call tracking. Nobody can tell how many people visit, call or submit the forms.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Pages are built on Bricks with Bricksforge and BricksExtras but no SEO plugin, so there are no controls for titles, meta descriptions, schema or the sitemap.</p></div>
+</section>
+<section class="cat"><header><h3>Content &amp; medical trust</h3><span>25/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The site makes outcome claims with no source, and the figures don't match each other. The TMS page counter shows 83% "clinical response" while the text says "80% Remission &amp; Relief". Testimonials shows 63% while the text says "62% REMISSION", described as "Nearly two-thirds of our patients", with no patient count, date range or study. The TMS page also claims "~70–83% clinical response; over 50% reach total remission".</p></div>
+<div class="row"><b class="chip c">Critical</b><p>The testimonials look templated. The same "Sarah M." quote is repeated 6 times. All 6 patient avatars and the "James R., U.S. Army Veteran" feature use the same stock photo (<code>front-view-young-general-uniform</code>), and James R.'s homepage quote differs from his testimonials-page quote. They are labeled "Verified Emerald Coast Patient", with no consent statement or "results vary" disclaimer. <em>FTC endorsement rules apply.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>There is no crisis information on a site treating depression and PTSD. <em>988, 911 and "crisis" appear on 0 of 7 pages.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Safety statements contradict each other and overstate. The TMS FAQ says there are "no systemic side effects, seizures, or grogginess", then "zero seizures to less and 1%". It also claims "Zero effect on body weight", "no memory loss" and that TMS "concentrates 100% of its therapeutic energy" on the mood center. The homepage FAQ correctly lists headache and discomfort.</p></div>
+<div class="row"><b class="chip h">High</b><p>PTSD, anxiety (GAD) and smoking cessation are presented as conditions treated, with no off-label disclosure. OCD is called "FDA-approved" while elsewhere the site says "FDA-cleared". <em>"Off-label" appears on 0 pages.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Basic facts differ between pages. Session length is 20, 20–40 or 19–37 minutes. The course is 30–36 sessions over 6–8 weeks, 4–6 weeks, or 6–7 weeks. The brand is written both "Neuro Way TMS" and "NeuroWay TMS".</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The psychiatrist, Dr. Greg Henderson, MD, has a grey placeholder photo. Visible typos include "Add Smoking Cessation" on the homepage and "Have they been in therapy our counseling" on Verify Benefits.</p></div>
+</section>
+<section class="cat"><header><h3>Privacy, security &amp; accessibility</h3><span>15/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The contact form calls itself "Encrypted" and "HIPAA-compliant", and the Verify Benefits form asks for failed antidepressants, therapist names and insurance member IDs. Both run on Fluent Forms, which by default stores entries in the WordPress database and sends them by plain email. We found no sign of a HIPAA-covered form service. <em>Flag for HIPAA review.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>There is no Privacy Policy, Notice of Privacy Practices, Terms or accessibility statement on the site. <em><code>/privacy-policy/</code> returns 404; "privacy" appears only in the form's consent line.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Every image has empty alt text, including the logo, clinician photos and the clinic photos. The logo links in the header and footer have no accessible name. <em>All images on 6 of 6 pages.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>The public WordPress API lists both admin usernames (<code>akash</code>, <code>divesh</code>), XML-RPC is open, and the site sends no security headers (HSTS, X-Frame-Options, CSP, X-Content-Type-Options).</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Text fails color contrast in the "How TMS works" steps, and heading levels skip (H2 to H4). <em>Lighthouse accessibility: 89 on mobile.</em></p></div>
+</section>
+<section class="cat"><header><h3>Local SEO</h3><span>35/100</span></header>
+<div class="row"><b class="chip c">Critical</b><p>The Contact page FAQ gives the clinic address as "123 Medical Drive", a placeholder, while the footer and contact card say 906 Palm Blvd S, Niceville. Patients and Google see two different addresses.</p></div>
+<div class="row"><b class="chip h">High</b><p>No LocalBusiness or MedicalClinic markup, no embedded map, and office hours appear only on the Contact page. The clinic sits inside Niceville Urgent Care, so clear location signals matter all the more.</p></div>
+<div class="row"><b class="chip h">High</b><p>There is no listing in the TMS List directory, where 6 TMS and psychiatry providers within 12 miles of Niceville are listed, including Emerald Coast TMS (4.5★, 25 reviews) and TMS of Emerald Coast (5.0★, 15 reviews).</p></div>
+<div class="row"><b class="chip g">Medium</b><p>No pages target nearby towns or bases (Destin, Fort Walton Beach, Crestview, Eglin AFB, Hurlburt Field), even though the site is built around military and TRICARE patients.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>There are no real Google reviews or a review widget on the site, and the Facebook link uses a temporary <code>/people/…/61597149448661</code> profile address.</p></div>
+</section>
+<section class="cat"><header><h3>Speed (mobile lab test)</h3><span>30/100</span></header>
+<div class="row"><b class="chip h">High</b><p>The server takes 3.5–9.5 s to start sending each page. No page caching is running. Google's guidance is under 0.8 s. <em>Three live tests on the homepage: 7.1 s, 6.0 s and 9.5 s. Lighthouse: 3.5 s home, 5.1 s TMS.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Main content is slow on mobile. <em>LCP 7.0 s on the homepage and 5.5 s on TMS; Speed Index 9.2 s. Google's target is 2.5 s.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Autoplaying videos are very large: the homepage hero video is 10.3 MB, the TMS hero video 12.2 MB, and the footer video on every page 8.2 MB. <em>In a real mobile browser the homepage downloaded about 11 MB and TMS about 13 MB.</em></p></div>
+<div class="row"><b class="chip g">Medium</b><p>Static files (CSS, JS, fonts, images) are sent with no browser-cache headers, so every visit downloads them again. <em>27 resources on the homepage.</em></p></div>
+</section>
+<section class="cat"><header><h3>On-page SEO &amp; schema</h3><span>25/100</span></header>
+<div class="row"><b class="chip h">High</b><p>No page has a meta description. <em>7 of 7 URLs.</em></p></div>
+<div class="row"><b class="chip h">High</b><p>Titles carry no service or location keywords. The homepage title is just "Neuro Way TMS" (13 characters), and the others follow "TMS – Neuro Way TMS". "Niceville", "depression" and "Florida" appear in no title.</p></div>
+<div class="row"><b class="chip h">High</b><p>There is no structured data on any page: no MedicalClinic with the address and hours, no Physician or provider data, and no FAQPage for the three FAQ sections.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>The homepage H1 is "TRANSCRANIAL MAGNETIC STIMULATION", in capitals with no location. Testimonials uses a slogan as its H1. There are no condition pages (depression, PTSD, OCD, anxiety) or veteran/TRICARE page to rank for.</p></div>
+<div class="row"><b class="chip g">Medium</b><p>Open Graph tags use bare page names ("Home", "TMS") and no share image, so links shared on Facebook or in texts show no picture.</p></div>
+</section>
+</div>
+  <footer class="notes">
+    <div><h2>How it was scored</h2><p>Each area was graded strictly on the evidence, then weighted. Medical trust and content carry the most weight because this is health information. Findings come from a crawl of all 7 published URLs (6 pages and 1 post, listed via the WordPress API because the sitemap returns 404) on 21 Dec 2026, plus real-browser checks on mobile.</p></div>
+    <div><h2>Lab results and basics that passed</h2><p>Lighthouse scores (Performance, Accessibility, Best Practices, SEO): Home mobile 63, 89, 100, 76; desktop 68, 90, 100, 75. TMS mobile 61, 90, 100, 76; desktop 71, 90, 100, 75. Every page loads over HTTPS, and www and http redirect to one address. The phone number is a tap-to-call link. Layout is stable (CLS 0), there are no console errors, internal and social links all return 200, and clinician bios with credentials are published. Speed was tested in one simulated run per page.</p></div>
+    <div><h2>Not assessed</h2><p>Keyword rankings, traffic, backlinks, Google Business Profile and real-user Core Web Vitals were not assessed. They need account or tool access and are not part of the score. We did not submit the forms. HIPAA, FDA and FTC points are flags for review, not legal advice.</p></div>
+  </footer>
+  <div class="brand-foot"><span>Prepared by <b>MyKohi</b>, the growth engine for mental health practices</span><span><a href="https://mykohi.com/">mykohi.com</a> · Info@mykohi.com</span></div>
+</main>
+</body>
+</html>
